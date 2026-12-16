@@ -9,7 +9,11 @@
     var key = node.getAttribute('data-slot');
     var kind = node.getAttribute('data-kind') || 'affiliate';
     var item = kind === 'product' ? (cfg.products || {})[key] : (cfg.affiliates || {})[key];
-    if (!item || !item.url) { node.hidden = true; return; }
+    /* status:"pending" 상품은 아직 판매 페이지가 없을 수 있어 pendingUrl(안내·문의)로
+       버튼을 걸고 안내 문구를 함께 보여 줍니다. 승인 후 status를 지우면 cta·url로 바뀝니다. */
+    var pending = !!(item && item.status === 'pending' && item.pendingUrl);
+    var link = item ? (pending ? item.pendingUrl : item.url) : '';
+    if (!item || !link) { node.hidden = true; return; }
     node.hidden = false;
     node.classList.add('cta-box');
     while (node.firstChild) node.removeChild(node.firstChild);
@@ -33,11 +37,34 @@
 
     var a = document.createElement('a');
     a.className = 'btn';
-    a.href = item.url;
-    a.target = '_blank';
-    a.rel = 'noopener sponsored';
-    a.textContent = item.cta || '보기';
+    a.href = link;
+    if (link.indexOf('mailto:') !== 0) a.target = '_blank';
+    a.rel = kind === 'product' ? 'noopener' : 'noopener sponsored';
+    a.textContent = (pending ? item.pendingCta : item.cta) || item.cta || '보기';
     node.appendChild(a);
+
+    if (pending && item.pendingNote) {
+      var note = document.createElement('p');
+      note.style.fontSize = '12px';
+      note.style.color = 'var(--dim)';
+      note.style.marginTop = '10px';
+      note.textContent = item.pendingNote;
+      node.appendChild(note);
+    }
+
+    if (pending && item.profileUrl) {
+      var prof = document.createElement('a');
+      prof.href = item.profileUrl;
+      prof.target = '_blank';
+      prof.rel = 'noopener';
+      prof.style.display = 'inline-block';
+      prof.style.marginTop = '8px';
+      prof.style.fontSize = '12px';
+      prof.style.color = 'var(--muted)';
+      prof.style.textDecoration = 'underline';
+      prof.textContent = '크몽 프로필 보기';
+      node.appendChild(prof);
+    }
 
     if (kind !== 'product') {
       var disclosure = document.createElement('p');
