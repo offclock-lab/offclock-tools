@@ -44,6 +44,28 @@ window.OFFCLOCK_CONFIG = {
       pendingNote: "크몽 서비스 심사 제출 완료(#934067) — 승인이 끝나면 이 버튼이 크몽 구매 페이지로 연결됩니다. 그전에 구매·견적 문의는 메일로 주세요.",
       profileUrl: "https://kmong.com/@OFFCLOCKSTUDIO"
     },
+    "gov-grant-2027": {
+      name: "2027 지원사업·사업계획서 키트",
+      desc: "매칭트래커 엑셀 8시트(39개 사업 자격 자동판정·서류 177건·일정 D-day·PSST 자가채점) + PSST 사업계획서 템플릿 DOCX·MD + 가이드 PDF 20쪽 + AI 프롬프트 14개 + 검증 리포트. 12,000원(정가 19,000원, 얼리버드 37% 할인, 2027-01-31까지). 세팅 대행 79,000원, 세팅+1페이지 요약 149,000원.",
+      cta: "크몽에서 구매하기 · 12,000원",
+      url: "https://kmong.com/gig/934423",
+      status: "pending",
+      pendingCta: "출시 안내 받기 (이메일)",
+      pendingUrl: "mailto:moneycho84@gmail.com?subject=%5B2027%20%EC%A7%80%EC%9B%90%EC%82%AC%EC%97%85%20%ED%82%A4%ED%8A%B8%5D%20%EA%B5%AC%EB%A7%A4%C2%B7%EC%95%88%EB%82%B4%20%EC%9A%94%EC%B2%AD",
+      pendingNote: "크몽 서비스 심사 제출 완료(#934423) — 승인이 끝나면 이 버튼이 크몽 구매 페이지로 연결됩니다. 그전에 구매·견적 문의는 메일로 주세요.",
+      profileUrl: "https://kmong.com/@OFFCLOCKSTUDIO"
+    },
+    "cost-diet-kit": {
+      name: "2027 현금영수증·고정비 다이어트 키트",
+      desc: "고정비·구독비 점검기(142개 업종·가산세 계산) + 엑셀 5시트(수식 512개) + 가이드 PDF 10쪽 + 제도 팩트체크 16항목 + 검증 리포트. 12,000원(정가 19,000원, 얼리버드 37% 할인, 2027-01-31까지). 고정비 감사 대행 99,000원, 감사+현금영수증 세팅 149,000원.",
+      cta: "크몽에서 구매하기 · 12,000원",
+      url: "", /* 2026-12-18 01:10 크몽 심사 제출 예정 — 서비스 ID 발급 후 채우세요 */
+      status: "pending",
+      pendingCta: "출시 안내 받기 (이메일)",
+      pendingUrl: "mailto:moneycho84@gmail.com?subject=%5B2027%20%ED%98%84%EA%B8%88%EC%98%81%EC%88%98%EC%A6%9D%C2%B7%EA%B3%A0%EC%A0%95%EB%B9%84%20%ED%82%A4%ED%8A%B8%5D%20%EA%B5%AC%EB%A7%A4%C2%B7%EC%95%88%EB%82%B4%20%EC%9A%94%EC%B2%AD",
+      pendingNote: "크몽 서비스 심사 제출 예정(2026-12-18 01:10) — 승인이 끝나면 이 버튼이 크몽 구매 페이지로 연결됩니다. 그전에 구매·견적 문의는 메일로 주세요.",
+      profileUrl: "https://kmong.com/@OFFCLOCKSTUDIO"
+    },
     "tracker": {
       name: "OFFCLOCK Gumroad 스토어",
       desc: "직장인 AI 프롬프트 60선 · 부업 수익·세금 트래커 등 OFFCLOCK의 디지털 상품을 모아 둔 스토어.",
