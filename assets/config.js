@@ -66,6 +66,17 @@ window.OFFCLOCK_CONFIG = {
       pendingNote: "크몽 서비스 심사 제출 예정(2026-12-18 01:10) — 승인이 끝나면 이 버튼이 크몽 구매 페이지로 연결됩니다. 그전에 구매·견적 문의는 메일로 주세요.",
       profileUrl: "https://kmong.com/@OFFCLOCKSTUDIO"
     },
+    "tax-kit-2026": {
+      name: "2026 연말정산 × 프리랜서 2.2% 키트",
+      desc: "연말정산·프리랜서 시뮬레이터(HTML) + 엑셀 7시트(수식 165개 검증) + 가이드 PDF 14쪽 + 팩트체크. 정가 19,900원(얼리 12,900원).",
+      cta: "출시 안내 받기 (이메일)",
+      url: "",
+      status: "pending",
+      pendingCta: "출시 안내 받기 (이메일)",
+      pendingUrl: "mailto:moneycho84@gmail.com?subject=%5B2026%20%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0%20%ED%82%A4%ED%8A%B8%5D%20%EA%B5%AC%EB%A7%A4%C2%B7%EC%95%88%EB%82%B4%20%EC%9A%94%EC%B2%AD",
+      pendingNote: "판매 등록 준비 중입니다 — 승인이 끝나면 이 버튼이 구매 페이지로 연결됩니다. 그전에 구매·문의는 메일로 주세요.",
+      profileUrl: "https://kmong.com/@OFFCLOCKSTUDIO"
+    },
     "tracker": {
       name: "OFFCLOCK Gumroad 스토어",
       desc: "직장인 AI 프롬프트 60선 · 부업 수익·세금 트래커 등 OFFCLOCK의 디지털 상품을 모아 둔 스토어.",
