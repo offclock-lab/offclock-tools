@@ -9,16 +9,8 @@ window.OFFCLOCK_CONFIG = {
   /* OFFCLOCK 공식 채널 (슬롯 외에 푸터·허브 페이지에서도 안내) */
   links: {
     blog: "https://offclock-lab.blogspot.com/",
-    freeSample: "https://drive.google.com/file/d/1zu6Kf0uFKmROnE8sCrkOwYSw4UO9QE6x/view?usp=sharing",
-    store: "https://moneycho.gumroad.com/"
   },
   products: {
-    "prompt-pack": {
-      name: "무료 샘플 PDF · 직장인 AI 프롬프트 5선",
-      desc: "The Office AI Prompt Pack 60선 중 5개를 무료 샘플 PDF로 먼저 보여드립니다. 전체 상품은 OFFCLOCK Gumroad 스토어에 있습니다.",
-      cta: "무료 샘플 PDF 보기",
-      url: "https://drive.google.com/file/d/1zu6Kf0uFKmROnE8sCrkOwYSw4UO9QE6x/view?usp=sharing"
-    },
     "payroll-2027": {
       name: "2027 인건비 대응 급여 키트",
       desc: "웹 계산기 + 엑셀 급여대장(5시트) + 근로기준법 제48조② 기재사항 급여명세서 A4 + 15쪽 가이드 PDF. 19,000원(정가 29,000원, 얼리버드 2027-01-15까지). 세팅 대행 99,000원, 세팅+1월 검산 149,000원.",
@@ -76,12 +68,6 @@ window.OFFCLOCK_CONFIG = {
       pendingUrl: "mailto:moneycho84@gmail.com?subject=%5B2026%20%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0%20%ED%82%A4%ED%8A%B8%5D%20%EA%B5%AC%EB%A7%A4%C2%B7%EC%95%88%EB%82%B4%20%EC%9A%94%EC%B2%AD",
       pendingNote: "판매 등록 준비 중입니다 — 승인이 끝나면 이 버튼이 구매 페이지로 연결됩니다. 그전에 구매·문의는 메일로 주세요.",
       profileUrl: "https://kmong.com/@OFFCLOCKSTUDIO"
-    },
-    "tracker": {
-      name: "OFFCLOCK Gumroad 스토어",
-      desc: "직장인 AI 프롬프트 60선 · 부업 수익·세금 트래커 등 OFFCLOCK의 디지털 상품을 모아 둔 스토어.",
-      cta: "Gumroad 스토어 보기",
-      url: "https://moneycho.gumroad.com/"
     }
   },
   affiliates: {
