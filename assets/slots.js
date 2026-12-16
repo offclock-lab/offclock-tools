@@ -23,6 +23,12 @@
        버튼을 걸고 안내 문구를 함께 보여 줍니다. 승인 후 status를 지우면 cta·url로 바뀝니다. */
     var pending = !!(item && item.status === 'pending' && item.pendingUrl);
     var link = item ? (pending ? item.pendingUrl : item.url) : '';
+    /* urlByPage: 같은 슬롯이라도 페이지별로 다른 제휴 링크를 쓸 수 있습니다(예: kmong → gov-grant-2027은 사업계획서 상품).
+       빈 문자열이면 그 페이지에서는 슬롯을 숨깁니다. */
+    if (!pending && item && item.urlByPage) {
+      var pageKey = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
+      if (Object.prototype.hasOwnProperty.call(item.urlByPage, pageKey)) link = item.urlByPage[pageKey];
+    }
     if (!item || !link) { node.hidden = true; return; }
     node.hidden = false;
     node.classList.add('cta-box');
