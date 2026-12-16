@@ -1,19 +1,89 @@
-# OFFCLOCK Tools — 무료 계산기 허브
+# Track B — OFFCLOCK Tools (무료 계산기·비교 허브)
 
-2026년 기준 직장인·부업 돈과 시간을 계산하는 무료 정적 웹사이트입니다.
+무료 정적 사이트. 계산기·진단 도구 8종이 **실제로 작동**하며, 제휴·상품 링크를 넣을 수 있는 슬롯이 준비되어 있습니다.
 
-| 페이지 | 내용 |
-|---|---|
-| `index.html` | 허브 |
-| `effective-hourly.html` | 실효시급 계산기 (통근·초과근무 포함) |
-| `takehome.html` | 2026 연봉 실수령액 계산기 |
-| `severance.html` | 퇴직금 계산기 |
-| `side-hustle-profit.html` | 부업 순이익·실효시급 계산기 |
-| `ai-roi.html` | AI 도입 ROI 계산기 |
-| `minimum-wage.html` | 2026 최저임금 월급 계산기 |
-| `about.html` / `privacy.html` / `disclosure.html` | 소개 · 개인정보 처리방침 · 제휴·광고 고지 |
+## 페이지
 
-- 모든 계산은 브라우저 안에서만 실행되며 입력값을 서버로 보내지 않습니다.
-- 계산 결과는 참고용 추정치입니다.
-- 사이트: https://offclock-lab.github.io/offclock-tools/
-- 운영 채널: https://offclock-lab.blogspot.com/ · https://moneycho.gumroad.com/
+| 페이지 | 키워드 타깃 | 내용 |
+|---|---|---|
+| `index.html` | OFFCLOCK Tools · 직장인 계산기 | 허브 + 광고·제휴 고지 |
+| `effective-hourly.html` | 실효시급 계산기 | 통근·추가근무·준비시간 포함 실효시급(세전·세후) |
+| `takehome.html` | 2026 연봉 실수령액 계산기 | 4대보험(2026)·근로소득세·지방소득세·근로소득세액공제 |
+| `severance.html` | 퇴직금 계산기 | 최근 3개월 평균임금·재직일수·1년 미만 안내 |
+| `side-hustle-profit.html` | 부업 순이익·실효시급 계산기 | 수수료·결제비·원천징수·고정비·손익분기 |
+| `ai-roi.html` | AI 도입 ROI 계산기 | 절감 시간·도구 비용·활용률·12개월 ROI·손익분기 |
+| `minimum-wage.html` | 2026 최저임금 월급 계산기 | 시간급 10,320원·주휴수당·주별 월급/연봉 |
+| `payroll-2027.html` | 2027 인건비·최저임금 계산기 | 2027 요율(10,700원·국민연금 10%)·실지급액·사업주 총인건비·2026↔2027 비교 |
+| `ai-act-kit.html` | AI기본법 자가진단 체크리스트 | 5문항 판정·고지/표시/고영향 의무·과태료·계도기간 |
+| `about.html` / `privacy.html` / `disclosure.html` | — | 운영 원칙 · 개인정보 처리방침 · 제휴·광고 고지 |
+
+## 로컬 미리보기
+
+```bash
+cd projects/side-hustle/new-tracks/track-b-calculator-hub
+python3 -m http.server 8000
+# 브라우저: http://localhost:8000
+```
+
+## 라이브 배포 (완료 · 2026-12-16)
+
+- **라이브 URL: https://offclock-lab.github.io/offclock-tools/** (GitHub Pages, `offclock-lab/offclock-tools`, main / root, HTTPS)
+- 이 폴더가 원본이며, 배포용 사본은 `../_deploy/offclock-tools-repo/` → GitHub Contents API로 커밋 (`../_deploy/DEPLOYMENT.md`).
+- 반영한 실제 링크: `assets/config.js` — `prompt-pack` 슬롯 → 무료 샘플 PDF(Drive), `tracker` 슬롯 → Gumroad 스토어(`https://moneycho.gumroad.com/`). 제휴 슬롯은 승인 전까지 빈 URL(자동 숨김).
+- 허브 `index.html`에 "OFFCLOCK 채널" 카드 3개(Blogger·무료 샘플 PDF·Gumroad 스토어), 전 페이지 푸터에 블로그·Gumroad 링크.
+- `sitemap.xml`·`robots.txt`는 `https://offclock-lab.github.io/offclock-tools/` 기준으로 생성됨.
+
+## 배포 방법 (참고 · 무료, 계정 로그인만 필요)
+
+1. **Cloudflare Pages** — 대시보드 → Workers & Pages → Create → Pages → "Upload assets" → `_deploy/offclock-tools-site.zip` 업로드 (또는 폴더 `track-b-calculator-hub` 통째로 드래그, `_build` 제외). 배포 주소 예: `https://offclock-tools.pages.dev`.
+2. **GitHub Pages** — 새 저장소 → zip 내용 업로드 → Settings → Pages → Deploy from branch(main / root).
+3. 도메인(선택): Cloudflare Registrar `.com` 약 $11.17/년(약 1.6만 원) → Custom domain 연결.
+4. 배포 주소가 정해지면 `python3 _build/make_sitemap.py https://내주소` → `sitemap.xml` 생성 → Search Console·네이버 서치어드바이저에 제출, `robots.txt`의 Sitemap 줄도 채우기.
+
+> 배포는 **공개 게시물**이므로 조님(메인) 승인 후 진행합니다. 계정 로그인은 제가 대신 할 수 없습니다.
+
+## 수익화 슬롯 설정
+
+`assets/config.js`의 URL이 비어 있으면 슬롯은 **화면에 나타나지 않습니다**. 상품·제휴 계정이 생기면 URL만 채우면 됩니다.
+
+```js
+products: {
+  "prompt-pack": { url: "https://..." },
+  "tracker":     { url: "https://..." }
+},
+affiliates: {
+  "systeme": { url: "https://..." },
+  ...
+}
+```
+
+- 페이지에는 `<div data-slot="tracker" data-kind="product"></div>` 형태로 자리만 잡혀 있음 (`assets/slots.js`가 렌더).
+- 제휴 링크를 넣으면 링크 옆에 자동으로 `제휴 링크 · …수수료를 받습니다` 문구가 붙습니다. **`disclosure.html`의 고지문은 지우지 마세요**(공정위 추천·보증 심사지침).
+- 우선순위: ① OFFCLOCK 상품(트래커·프롬프트팩) ② systeme.io(60% 리커링, 30일 홀드·매월 10일·$30) ③ 국내 애드픽(다음 주 목요일 지급·5만 포인트·3.3% 원천징수) ④ ClickBank(주간 정산, 5건·14일·2결제수단 조건).
+- **정산 현실**: 대부분 30일 내 현금은 어렵고, 30일 목표는 `클릭 100 · 제휴 가입 5 · 이메일 문의 3`입니다. 자세한 비교는 `../research/new-business-ideas.md`.
+
+## 검증
+
+```bash
+cd _build
+LD_LIBRARY_PATH=/workspace/.pw-libs/usr/lib/x86_64-linux-gnu \
+PLAYWRIGHT_BROWSERS_PATH=/workspace/.pw-browsers TMPDIR=/workspace/tmp \
+python3 test_site.py
+```
+
+- 10개 페이지 JS 오류 0, 링크 파일 존재, 6종 계산기 결과값(연봉 4,000만 월 실수령 2,912,423원 / 퇴직금 1,500만 원 / 최저임금 40h 2,156,880원 / 부업 기본 222,200원 등) 확인.
+- 스크린샷: `_build/screens/` (데스크톱 10장 + 모바일 2장).
+
+## 30일 유입 계획 (이것이 진짜 병목)
+
+| 단계 | 할 일 | 목표 |
+|---|---|---|
+| D1~D3 | 배포, Google Search Console·네이버 서치어드바이저 소유확인, sitemap 제출 | 색인 요청 8페이지 |
+| D4~D10 | 네이버 블로그·스레드·인스타에 "실효시급 계산해 보니" 카드뉴스 3편 — 계산기 링크 연결 | 방문 200 |
+| D7~D14 | (승인 후) 소액 광고 10만 원 — '실효시급'·'연봉 실수령액' 키워드 7~14일 | 클릭 150~300 |
+| D15~D30 | 반응 좋은 계산기 1개에 후속 콘텐츠(FAQ·사례) 추가, 제휴 링크 1~2개 삽입 | 클릭 100 · 가입/문의 5 |
+
+## 주의
+- 세금·퇴직금 수치는 **참고용 추정**입니다. 페이지마다 면책 문구가 있습니다.
+- 2026년 기준값(국민연금 9.5%·건강보험 7.19%·최저임금 10,320원)은 `assets/calc.js` 상단 `RATES`에 모여 있습니다. 2027년 값이 나오면 여기와 각 페이지 표만 고치면 됩니다.
+- 계산은 전부 브라우저에서 실행되며 입력값을 서버로 보내지 않습니다.
