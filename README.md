@@ -31,7 +31,8 @@ python3 -m http.server 8000
 
 - **라이브 URL: https://offclock-lab.github.io/offclock-tools/** (GitHub Pages, `offclock-lab/offclock-tools`, main / root, HTTPS)
 - 이 폴더가 원본이며, 배포용 사본은 `../_deploy/offclock-tools-repo/` → GitHub Contents API로 커밋 (`../_deploy/DEPLOYMENT.md`).
-- **2026-12-17 해외 채널 전면 제거**: `assets/config.js`에서 `prompt-pack`(영문 프롬프트 팩 무료 샘플 PDF)·`tracker`(Gumroad 스토어) 슬롯과 `links.freeSample`·`links.store` 삭제. 허브 "OFFCLOCK 채널" 카드는 블로그·스튜디오 2개, 전 페이지 푸터의 Gumroad 링크 제거. 남은 상품 슬롯은 크몽(국내) 상품 4종(`payroll-2027`·`ai-act-kit`·`gov-grant-2027`·`cost-diet-kit`·`tax-kit-2026`). 제휴 슬롯은 승인 전까지 빈 URL(자동 숨김).
+- 반영한 실제 링크: `assets/config.js` — `prompt-pack` 슬롯 → 무료 샘플 PDF(Drive), `tracker` 슬롯 → Gumroad 스토어(`https://moneycho.gumroad.com/`). 제휴 슬롯은 승인 전까지 빈 URL(자동 숨김).
+- 허브 `index.html`에 "OFFCLOCK 채널" 카드 3개(Blogger·무료 샘플 PDF·Gumroad 스토어), 전 페이지 푸터에 블로그·Gumroad 링크.
 - `sitemap.xml`·`robots.txt`는 `https://offclock-lab.github.io/offclock-tools/` 기준으로 생성됨.
 - **2026-12-17 추가**: `payroll-2027.html`(2027 인건비·최저임금 계산기), `ai-act-kit.html`(AI기본법 자가진단) 배포. 허브 카드 8종·전 페이지 nav·sitemap(12 URL)·llms.txt 반영. 검증 스크립트 `_build/test_new_tools.py`(로컬)·`_build/test_live_new.py`(라이브).
 - **2026-12-17 추가 2**: `gov-grant-2027.html`(2027 지원사업 39선 자격 매칭), `cash-receipt-2027.html`(2027 현금영수증 144업종·고정비 진단) 배포. 허브 카드 10종·전 페이지 nav(10항목)·sitemap(14 URL)·llms.txt 반영. `assets/config.js`에 `gov-grant-2027`(#934423)·`cost-diet-kit`(07-b2b-cost-diet-kit, 2026-12-18 01:10 크몽 심사 제출 예정) 슬롯을 `status:"pending"`으로 추가. 빌드: `_build/build_gov_grant.py`·`_build/build_cash_receipt.py`(05·07 상품 데이터에서 생성). 검증: `_build/test_gov_grant.py`(20 시나리오 1,570검사)·`_build/verify_cash_receipt.py`(55/55)·`_build/test_new_pages_local.py`·`_build/test_live_pages.py`.
