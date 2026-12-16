@@ -5,7 +5,7 @@
  * ⚠ 제휴 링크를 넣을 때는 페이지에 이미 붙어 있는 "제휴 고지" 문구를 지우지 마세요.
  */
 window.OFFCLOCK_CONFIG = {
-  updated: "2026-12-16",
+  updated: "2026-12-17",
   /* OFFCLOCK 공식 채널 (슬롯 외에 푸터·허브 페이지에서도 안내) */
   links: {
     blog: "https://offclock-lab.blogspot.com/",
@@ -18,6 +18,18 @@ window.OFFCLOCK_CONFIG = {
       desc: "The Office AI Prompt Pack 60선 중 5개를 무료 샘플 PDF로 먼저 보여드립니다. 전체 상품은 OFFCLOCK Gumroad 스토어에 있습니다.",
       cta: "무료 샘플 PDF 보기",
       url: "https://drive.google.com/file/d/1zu6Kf0uFKmROnE8sCrkOwYSw4UO9QE6x/view?usp=sharing"
+    },
+    "payroll-2027": {
+      name: "2027 인건비 대응 급여 키트",
+      desc: "급여 계산기 + 엑셀 급여대장 + 급여명세서 + 15쪽 가이드(19,000원 예정). 판매 페이지 URL이 생기면 여기 한 줄만 채우면 이 버튼이 나타납니다.",
+      cta: "정식 키트 보기",
+      url: "" /* 크몽·스토어 판매 링크 입력 자리 */
+    },
+    "ai-act-kit": {
+      name: "AI기본법 대응 스타터 킷",
+      desc: "문서 8종 + 인벤토리·자기진단 엑셀 + 이미지 표시 스크립트 + 가이드 14쪽(39,000원 예정). 판매 페이지 URL이 생기면 여기 한 줄만 채우면 됩니다.",
+      cta: "정식 키트 보기",
+      url: "" /* 크몽·스토어 판매 링크 입력 자리 */
     },
     "tracker": {
       name: "OFFCLOCK Gumroad 스토어",
