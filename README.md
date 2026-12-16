@@ -1,6 +1,6 @@
 # Track B — OFFCLOCK Tools (무료 계산기·비교 허브)
 
-무료 정적 사이트. 계산기·진단 도구 8종이 **실제로 작동**하며, 제휴·상품 링크를 넣을 수 있는 슬롯이 준비되어 있습니다.
+무료 정적 사이트. 계산기·진단 도구 10종이 **실제로 작동**하며, 제휴·상품 링크를 넣을 수 있는 슬롯이 준비되어 있습니다.
 
 ## 페이지
 
@@ -15,6 +15,8 @@
 | `minimum-wage.html` | 2026 최저임금 월급 계산기 | 시간급 10,320원·주휴수당·주별 월급/연봉 |
 | `payroll-2027.html` | 2027 인건비·최저임금 계산기 | 2027 요율(10,700원·국민연금 10%)·실지급액·사업주 총인건비·2026↔2027 비교 |
 | `ai-act-kit.html` | AI기본법 자가진단 체크리스트 | 5문항 판정·고지/표시/고영향 의무·과태료·계도기간 |
+| `gov-grant-2027.html` | 2027 정부지원사업 39선 자격 매칭 진단기 | 39개 사업 가능·확인·불가·제외 판정(업력·매출·소상공인·소공인·나이·상시인원·지역·추가요건)·분야 필터·근거·필요 서류 |
+| `cash-receipt-2027.html` | 2027 현금영수증 144업종·고정비 진단기 | 별표 3의3 142개 항목 검색(국세청 표기 144개)·구독 인벤토리 누수 계산·미발급 가산세 시뮬레이터 |
 | `about.html` / `privacy.html` / `disclosure.html` | — | 운영 원칙 · 개인정보 처리방침 · 제휴·광고 고지 |
 
 ## 로컬 미리보기
@@ -32,6 +34,8 @@ python3 -m http.server 8000
 - 반영한 실제 링크: `assets/config.js` — `prompt-pack` 슬롯 → 무료 샘플 PDF(Drive), `tracker` 슬롯 → Gumroad 스토어(`https://moneycho.gumroad.com/`). 제휴 슬롯은 승인 전까지 빈 URL(자동 숨김).
 - 허브 `index.html`에 "OFFCLOCK 채널" 카드 3개(Blogger·무료 샘플 PDF·Gumroad 스토어), 전 페이지 푸터에 블로그·Gumroad 링크.
 - `sitemap.xml`·`robots.txt`는 `https://offclock-lab.github.io/offclock-tools/` 기준으로 생성됨.
+- **2026-12-17 추가**: `payroll-2027.html`(2027 인건비·최저임금 계산기), `ai-act-kit.html`(AI기본법 자가진단) 배포. 허브 카드 8종·전 페이지 nav·sitemap(12 URL)·llms.txt 반영. 검증 스크립트 `_build/test_new_tools.py`(로컬)·`_build/test_live_new.py`(라이브).
+- **2026-12-17 추가 2**: `gov-grant-2027.html`(2027 지원사업 39선 자격 매칭), `cash-receipt-2027.html`(2027 현금영수증 144업종·고정비 진단) 배포. 허브 카드 10종·전 페이지 nav(10항목)·sitemap(14 URL)·llms.txt 반영. `assets/config.js`에 `gov-grant-2027`(#934423)·`cost-diet-kit`(07-b2b-cost-diet-kit, 2026-12-18 01:10 크몽 심사 제출 예정) 슬롯을 `status:"pending"`으로 추가. 빌드: `_build/build_gov_grant.py`·`_build/build_cash_receipt.py`(05·07 상품 데이터에서 생성). 검증: `_build/test_gov_grant.py`(20 시나리오 1,570검사)·`_build/verify_cash_receipt.py`(55/55)·`_build/test_new_pages_local.py`·`_build/test_live_pages.py`.
 
 ## 배포 방법 (참고 · 무료, 계정 로그인만 필요)
 
