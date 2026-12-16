@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 도입 ROI 계산기 — 절감 시간·비용으로 투자수익률 계산 | OFFCLOCK Tools</title>
+<meta name="description" content="도입 인원, 1인 주당 절감 시간, 시간당 인건비, 월 도구 비용을 넣어 AI 도구의 월 순절감액, 12개월 ROI, 손익분기 시점을 계산하세요.">
+<meta property="og:title" content="AI 도입 ROI 계산기 | OFFCLOCK Tools">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"AI 도입 ROI 계산기","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="pill">OFFCLOCK</span><span class="sub">Tools</span></a>
+    <nav class="nav" aria-label="계산기 목록">
+      <a href="effective-hourly.html">실효시급</a>
+      <a href="takehome.html">연봉 실수령액</a>
+      <a href="severance.html">퇴직금</a>
+      <a href="side-hustle-profit.html">부업 수익</a>
+      <a href="ai-roi.html">AI 도입 ROI</a>
+      <a href="minimum-wage.html">최저임금</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero small">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="index.html">홈</a> / AI 도입 ROI</div>
+      <h1><span class="lime">AI 도입 ROI</span> 계산기</h1>
+      <p class="lead">"AI 쓰면 편해진다"가 아니라, <strong>얼마를 아끼고 몇 달 만에 본전을 뽑는지</strong> 숫자로 봅니다. 팀·개인 모두 같은 공식으로 계산할 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="calc-grid">
+        <div class="card">
+          <h2>도입 조건 입력</h2>
+          <div class="field-row">
+            <div class="field">
+              <label for="people">도입 인원 <span class="opt">명</span></label>
+              <div class="input-row has-unit">
+                <input id="people" type="number" inputmode="numeric" min="1" step="1" value="3">
+                <span class="unit">명</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="hoursPerWeek">1인 주당 절감 시간 <span class="opt">시간</span></label>
+              <div class="input-row has-unit">
+                <input id="hoursPerWeek" type="number" inputmode="decimal" min="0" step="0.5" value="3">
+                <span class="unit">시간</span>
+              </div>
+              <div class="hint">예: 이메일·요약·자료정리로 주 3시간</div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="hourlyCost">시간당 인건비 (총원가) <span class="opt">원/시간</span></label>
+              <div class="input-row has-unit">
+                <input id="hourlyCost" type="number" inputmode="numeric" min="0" step="1000" value="25000">
+                <span class="unit">원</span>
+              </div>
+              <div class="hint">연봉 4,000만 원 직장인의 대략적 총원가 시급은 2.5만~3만 원 수준</div>
+            </div>
+            <div class="field">
+              <label for="monthlyToolCost">월 도구 비용 <span class="opt">원/인</span></label>
+              <div class="input-row has-unit">
+                <input id="monthlyToolCost" type="number" inputmode="numeric" min="0" step="1000" value="30000">
+                <span class="unit">원</span>
+              </div>
+              <div class="hint">유료 플랜·API 사용료·좌석당 비용</div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="setupCost">초기 도입·교육 비용 <span class="opt">원 (1회)</span></label>
+              <div class="input-row has-unit">
+                <input id="setupCost" type="number" inputmode="numeric" min="0" step="10000" value="0">
+                <span class="unit">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="adoption">실제 활용률 <span class="opt">%</span></label>
+              <div class="input-row has-unit">
+                <input id="adoption" type="number" inputmode="numeric" min="0" max="100" step="5" value="80">
+                <span class="unit">%</span>
+              </div>
+              <div class="hint">도입해도 다 쓰지 않습니다. 보수적으로 50~80%</div>
+            </div>
+          </div>
+
+          <div class="note-box" style="margin-top:16px;font-size:13px">
+            <strong>계산 방식</strong>
+            <ul>
+              <li>월 절감 가치 = 인원 × 주당 절감 시간 × 4.345주 × 시간당 인건비 × 활용률</li>
+              <li>월 순절감액 = 월 절감 가치 − (인원 × 월 도구 비용)</li>
+              <li>12개월 ROI = (12개월 순절감 − 초기 비용) ÷ (12개월 도구 비용 + 초기 비용)</li>
+              <li>손익분기 = 초기 비용 ÷ 월 순절감액</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="result-card" aria-live="polite">
+          <div class="result-label">월 순절감액</div>
+          <div class="result-main" id="netMonth">—</div>
+          <div class="result-sub" id="netSub">—</div>
+
+          <div class="breakdown">
+            <div class="row"><span class="k">월 절감 시간</span><span class="v" id="bHours">—</span></div>
+            <div class="row"><span class="k">월 절감 가치</span><span class="v" id="bValue">—</span></div>
+            <div class="row"><span class="k">월 도구 비용</span><span class="v" id="bTool">—</span></div>
+            <div class="row"><span class="k">초기 도입·교육 비용</span><span class="v" id="bSetup">—</span></div>
+            <div class="row"><span class="k">12개월 순효과</span><span class="v" id="bYearNet">—</span></div>
+            <div class="row total"><span class="k">12개월 ROI</span><span class="v" id="bRoi">—</span></div>
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini"><div class="k">연간 절감 시간</div><div class="v" id="sYearHours">—</div></div>
+            <div class="mini"><div class="k">8시간 근무일 환산</div><div class="v" id="sDays">—</div></div>
+            <div class="mini"><div class="k">손익분기</div><div class="v" id="sPayback">—</div></div>
+            <div class="mini"><div class="k">비용 대비 절감 배수</div><div class="v" id="sMultiple">—</div></div>
+          </div>
+
+          <div class="insight" id="insight">—</div>
+          <p class="disclaimer">가정 기반 추정입니다. 실제 절감은 업무 자동화율·사용 습관·도구 품질에 따라 달라집니다. 시간 절감이 곧 인건비 절감은 아닐 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="section" style="padding-top:28px">
+        <div class="grid-2">
+          <div>
+            <h2 style="font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px">AI 도입, 이렇게 따져 보세요</h2>
+            <div class="note-box">
+              <ul>
+                <li><strong>절감 시간을 먼저 측정</strong>: 도입 전 주간 시간을 1~2주 적어 두면 가정이 현실이 됩니다.</li>
+                <li><strong>월 비용은 좌석 + 사용량</strong>: 구독료 외에 API·추가 기능 비용을 따로 잡으세요.</li>
+                <li><strong>활용률을 보수적으로</strong>: 전원이 100% 쓰지 않습니다.</li>
+                <li><strong>대체 가능한 업무만</strong>: 보고서 초안·요약·번역·이메일처럼 시작과 끝이 분명한 일부터.</li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <h2 style="font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px">자주 묻는 질문</h2>
+            <details class="faq"><summary>시간당 인건비는 어떻게 잡나요?</summary>
+              <p>연봉 ÷ 12 ÷ 209시간에 사업주 부담 4대보험·복리후생을 더한 '총원가 시급'을 쓰면 보수적입니다. 예: 연봉 4,000만 원 → 대략 2.5만~3만 원.</p></details>
+            <details class="faq"><summary>절감 시간이 곧 돈인가요?</summary>
+              <p>절감된 시간에 다른 업무를 하거나 잔업을 줄이면 가치가 생깁니다. 정원 감축 없이 여유만 생기는 경우엔 '월 순절감액'을 기대 수익이 아닌 기회가치로 해석하세요.</p></details>
+            <details class="faq"><summary>API 비용도 넣어야 하나요?</summary>
+              <p>네. 좌석당 구독료와 API 사용료를 합산해 '월 도구 비용'에 넣는 것이 정확합니다.</p></details>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:8px">
+          <div data-slot="systeme" data-kind="affiliate"></div>
+          <div data-slot="prompt-pack" data-kind="product"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="row">
+      <div>© 2026 OFFCLOCK Tools · 오프클락</div>
+      <div class="links">
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보 처리방침</a>
+        <a href="disclosure.html">제휴·광고 고지</a>
+        <a href="https://offclock-lab.blogspot.com/" target="_blank" rel="noopener">블로그</a>
+        <a href="https://moneycho.gumroad.com/" target="_blank" rel="noopener">Gumroad</a>
+        <a href="mailto:moneycho84@gmail.com">moneycho84@gmail.com</a>
+      </div>
+    </div>
+    <p>이 사이트의 계산 결과는 참고용 정보이며 법률·세무·노무 자문이 아닙니다. 2026년 공식 고시 기준으로 작성했으나, 실제 금액은 개인별 공제·근무 조건에 따라 달라질 수 있습니다.</p>
+  </div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/calc.js"></script>
+<script src="assets/slots.js"></script>
+<script>
+(function () {
+  var WEEKS_PER_MONTH = 4.345;
+  function update() {
+    var people = Math.max(0, OC.num('people', 0));
+    var hoursPerWeek = Math.max(0, OC.num('hoursPerWeek', 0));
+    var hourlyCost = Math.max(0, OC.num('hourlyCost', 0));
+    var monthlyToolCost = Math.max(0, OC.num('monthlyToolCost', 0));
+    var setupCost = Math.max(0, OC.num('setupCost', 0));
+    var adoption = OC.clamp(OC.num('adoption', 0), 0, 100) / 100;
+
+    var hoursMonth = people * hoursPerWeek * WEEKS_PER_MONTH * adoption;
+    var valueMonth = hoursMonth * hourlyCost;
+    var toolMonth = people * monthlyToolCost;
+    var netMonth = valueMonth - toolMonth;
+    var yearNet = netMonth * 12 - setupCost;
+    var yearCost = toolMonth * 12 + setupCost;
+    var roi = yearCost > 0 ? yearNet / yearCost * 100 : null;
+    var payback = netMonth > 0 ? setupCost / netMonth : null;
+    var yearHours = hoursMonth * 12;
+    var days = yearHours / 8;
+    var multiple = toolMonth > 0 ? valueMonth / toolMonth : null;
+
+    OC.setText('netMonth', OC.won(netMonth));
+    OC.setText('netSub', '연간 순효과 ' + OC.wonShort(yearNet) + ' · 12개월 ROI ' + (roi === null ? '—' : OC.pct(roi)));
+    OC.setText('bHours', OC.numFmt(hoursMonth, 1) + '시간/월');
+    OC.setText('bValue', OC.won(valueMonth));
+    OC.setText('bTool', '−' + OC.won(toolMonth));
+    OC.setText('bSetup', OC.won(setupCost));
+    OC.setText('bYearNet', OC.wonShort(yearNet));
+    OC.setText('bRoi', roi === null ? '비용 0원' : OC.pct(roi));
+    OC.setText('sYearHours', OC.numFmt(yearHours, 0) + '시간');
+    OC.setText('sDays', OC.numFmt(days, 1) + '일');
+    OC.setText('sPayback', payback === null ? (netMonth > 0 ? '0개월' : '회수 불가') : OC.numFmt(payback, 1) + '개월');
+    OC.setText('sMultiple', multiple === null ? '—' : OC.numFmt(multiple, 1) + '배');
+
+    var msg;
+    if (people === 0 || hoursPerWeek === 0 || hourlyCost === 0) {
+      msg = '인원·절감 시간·시간당 인건비를 입력하면 ROI가 계산됩니다.';
+    } else if (netMonth <= 0) {
+      msg = '현재 조건에서는 월 도구 비용이 절감 가치보다 큽니다. 도구 비용을 낮추거나 절감 시간이 더 큰 업무에 쓰세요.';
+    } else {
+      msg = '월 ' + OC.numFmt(hoursMonth, 1) + '시간을 아껴 월 ' + OC.wonShort(valueMonth) + ' 가치를 만들고, 도구 비용 ' +
+        OC.wonShort(toolMonth) + '을 빼면 월 ' + OC.wonShort(netMonth) + '이 남습니다. 12개월 ROI는 ' +
+        (roi === null ? '—' : OC.pct(roi)) + '입니다.';
+    }
+    OC.setText('insight', msg);
+  }
+  OC.bind(['people', 'hoursPerWeek', 'hourlyCost', 'monthlyToolCost', 'setupCost', 'adoption'], update);
+})();
+</script>
+</body>
+</html>
