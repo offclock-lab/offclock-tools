@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부업 순이익·실효시급 계산기 — 수수료·세금 반영 | OFFCLOCK Tools</title>
+<meta name="description" content="판매가, 판매 건수, 플랫폼 수수료, 원천징수, 작업시간을 넣어 부업의 월 순이익·실효시급·손익분기 판매량을 계산하세요.">
+<meta property="og:title" content="부업 순이익·실효시급 계산기 | OFFCLOCK Tools">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"부업 순이익·실효시급 계산기","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="pill">OFFCLOCK</span><span class="sub">Tools</span></a>
+    <nav class="nav" aria-label="계산기 목록">
+      <a href="effective-hourly.html">실효시급</a>
+      <a href="takehome.html">연봉 실수령액</a>
+      <a href="severance.html">퇴직금</a>
+      <a href="side-hustle-profit.html">부업 수익</a>
+      <a href="ai-roi.html">AI 도입 ROI</a>
+      <a href="minimum-wage.html">최저임금</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero small">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="index.html">홈</a> / 부업 수익</div>
+      <h1><span class="lime">부업 순이익</span>·실효시급 계산기</h1>
+      <p class="lead">매출이 아니라 <strong>손에 남는 돈</strong>과 <strong>내가 쓴 시간</strong>을 기준으로 봅니다. 수수료·결제비·원천징수·고정비까지 넣은 월 순이익과 실효시급.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="calc-grid">
+        <div class="card">
+          <h2>판매 조건 입력</h2>
+          <div class="field-row">
+            <div class="field">
+              <label for="price">건당 판매가 <span class="opt">원</span></label>
+              <div class="input-row has-unit">
+                <input id="price" type="number" inputmode="numeric" min="0" step="100" value="12900">
+                <span class="unit">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="units">월 판매 건수 <span class="opt">건</span></label>
+              <div class="input-row has-unit">
+                <input id="units" type="number" inputmode="numeric" min="0" step="1" value="20">
+                <span class="unit">건</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="feeRate">플랫폼 수수료율 <span class="opt">%</span></label>
+              <div class="input-row has-unit">
+                <input id="feeRate" type="number" inputmode="decimal" min="0" max="90" step="0.1" value="10">
+                <span class="unit">%</span>
+              </div>
+              <div class="hint">예: Gumroad 10%, 크몽 약 21.7%, 숨고 최종 거래 0%</div>
+            </div>
+            <div class="field">
+              <label for="paymentFee">건당 결제 수수료 <span class="opt">원/건</span></label>
+              <div class="input-row has-unit">
+                <input id="paymentFee" type="number" inputmode="numeric" min="0" step="50" value="500">
+                <span class="unit">원</span>
+              </div>
+              <div class="hint">예: Gumroad 건당 $0.50 수준</div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="hoursPerUnit">건당 작업시간 <span class="opt">시간</span></label>
+              <div class="input-row has-unit">
+                <input id="hoursPerUnit" type="number" inputmode="decimal" min="0" step="0.1" value="1">
+                <span class="unit">시간</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="monthlyHours">월 운영·마케팅·응대 <span class="opt">시간</span></label>
+              <div class="input-row has-unit">
+                <input id="monthlyHours" type="number" inputmode="decimal" min="0" step="1" value="20">
+                <span class="unit">시간</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="fixedCost">월 고정비 <span class="opt">원/월</span></label>
+              <div class="input-row has-unit">
+                <input id="fixedCost" type="number" inputmode="numeric" min="0" step="1000" value="0">
+                <span class="unit">원</span>
+              </div>
+              <div class="hint">광고·구독·툴·도메인 등</div>
+            </div>
+            <div class="field">
+              <label for="targetProfit">목표 월 순이익 <span class="opt">원</span></label>
+              <div class="input-row has-unit">
+                <input id="targetProfit" type="number" inputmode="numeric" min="0" step="100000" value="1000000">
+                <span class="unit">원</span>
+              </div>
+            </div>
+          </div>
+
+          <label class="check" for="withholding">
+            <input id="withholding" type="checkbox">
+            <span>원천징수 3.3% 적용 (사업소득·기타소득으로 지급받는 경우)</span>
+          </label>
+          <div class="hint">플랫폼이 세금을 떼고 주는 경우 체크하세요. 예: 애드픽·링크프라이스 개인 회원은 3.3% 원천징수.</div>
+
+          <div class="note-box" style="margin-top:16px;font-size:13px">
+            <strong>계산 방식</strong>
+            <ul>
+              <li>월 순이익 = 월 매출 − 플랫폼 수수료 − 건당 결제 수수료 − 원천징수(선택) − 월 고정비</li>
+              <li>실효시급 = 월 순이익 ÷ (월 판매 건수 × 건당 작업시간 + 월 운영시간)</li>
+              <li>손익분기 = 월 고정비 ÷ 건당 순수익</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="result-card" aria-live="polite">
+          <div class="result-label">월 순이익</div>
+          <div class="result-main" id="netProfit">—</div>
+          <div class="result-sub" id="netSub">—</div>
+
+          <div class="breakdown">
+            <div class="row"><span class="k">월 매출</span><span class="v" id="bGross">—</span></div>
+            <div class="row"><span class="k">플랫폼 수수료</span><span class="v" id="bFee">—</span></div>
+            <div class="row"><span class="k">건당 결제 수수료</span><span class="v" id="bPayFee">—</span></div>
+            <div class="row"><span class="k">원천징수 (3.3%)</span><span class="v" id="bTax">—</span></div>
+            <div class="row"><span class="k">월 고정비</span><span class="v" id="bFixed">—</span></div>
+            <div class="row"><span class="k">총 투입시간</span><span class="v" id="bHours">—</span></div>
+            <div class="row total"><span class="k">실효시급</span><span class="v" id="bEff">—</span></div>
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini"><div class="k">건당 순수익</div><div class="v" id="sPerUnit">—</div></div>
+            <div class="mini"><div class="k">순이익률</div><div class="v" id="sMargin">—</div></div>
+            <div class="mini"><div class="k">손익분기 판매량</div><div class="v" id="sBreakEven">—</div></div>
+            <div class="mini"><div class="k">목표 달성 필요 판매량</div><div class="v" id="sTargetUnits">—</div></div>
+          </div>
+
+          <div class="insight" id="insight">—</div>
+          <p class="disclaimer">입력값과 단순 가정으로 계산한 참고용 추정치입니다. 실제 수수료·세금·환불·부가세는 플랫폼과 소득 유형에 따라 다릅니다.</p>
+        </div>
+      </div>
+
+      <div class="section" style="padding-top:28px">
+        <div class="grid-2">
+          <div>
+            <h2 style="font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px">부업 수익을 볼 때 놓치기 쉬운 것</h2>
+            <div class="note-box">
+              <ul>
+                <li><strong>매출 ≠ 순이익</strong>: 수수료·결제비·광고비·환불을 빼야 남는 돈이 보입니다.</li>
+                <li><strong>시간을 빼먹지 않기</strong>: 제작만이 아니라 응대·마케팅·수정 시간이 실효시급을 갉아먹습니다.</li>
+                <li><strong>세금</strong>: 3.3% 원천징수는 선납 성격이고, 다음 해 5월 종합소득세에 합산됩니다.</li>
+                <li><strong>최저임금 비교</strong>: 2026년 최저임금은 시간급 10,320원입니다.</li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <h2 style="font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px">플랫폼 수수료 예시 (참고)</h2>
+            <table class="data-table">
+              <thead><tr><th>플랫폼</th><th>수수료 예시</th></tr></thead>
+              <tbody>
+                <tr><td>Gumroad</td><td>10% + $0.50/건</td></tr>
+                <tr><td>크몽</td><td>약 21.7% (부가세 포함 시)</td></tr>
+                <tr><td>숨고</td><td>최종 거래 수수료 0% (견적 발송 캐시 별도)</td></tr>
+                <tr><td>애드픽 등 제휴</td><td>쇼핑 1~10% (머천트별)</td></tr>
+              </tbody>
+            </table>
+            <p class="disclaimer">2026-12 기준 공개 자료 조사 값이며, 실제 요율은 변경될 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:8px">
+          <div data-slot="tracker" data-kind="product"></div>
+          <div data-slot="prompt-pack" data-kind="product"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="row">
+      <div>© 2026 OFFCLOCK Tools · 오프클락</div>
+      <div class="links">
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보 처리방침</a>
+        <a href="disclosure.html">제휴·광고 고지</a>
+        <a href="https://offclock-lab.blogspot.com/" target="_blank" rel="noopener">블로그</a>
+        <a href="https://moneycho.gumroad.com/" target="_blank" rel="noopener">Gumroad</a>
+        <a href="mailto:moneycho84@gmail.com">moneycho84@gmail.com</a>
+      </div>
+    </div>
+    <p>이 사이트의 계산 결과는 참고용 정보이며 법률·세무·노무 자문이 아닙니다. 2026년 공식 고시 기준으로 작성했으나, 실제 금액은 개인별 공제·근무 조건에 따라 달라질 수 있습니다.</p>
+  </div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/calc.js"></script>
+<script src="assets/slots.js"></script>
+<script>
+(function () {
+  function update() {
+    var price = Math.max(0, OC.num('price', 0));
+    var units = Math.max(0, Math.floor(OC.num('units', 0)));
+    var feeRate = OC.clamp(OC.num('feeRate', 0), 0, 100);
+    var paymentFee = Math.max(0, OC.num('paymentFee', 0));
+    var withholding = OC.el('withholding').checked ? 0.033 : 0;
+    var hoursPerUnit = Math.max(0, OC.num('hoursPerUnit', 0));
+    var monthlyHours = Math.max(0, OC.num('monthlyHours', 0));
+    var fixedCost = Math.max(0, OC.num('fixedCost', 0));
+    var targetProfit = Math.max(0, OC.num('targetProfit', 0));
+
+    var gross = price * units;
+    var fee = gross * feeRate / 100;
+    var payFee = paymentFee * units;
+    var tax = gross * withholding;
+    var net = gross - fee - payFee - tax - fixedCost;
+    var totalHours = units * hoursPerUnit + monthlyHours;
+    var effHourly = totalHours > 0 ? net / totalHours : 0;
+
+    var perUnitNet = price * (1 - feeRate / 100 - withholding) - paymentFee;
+    var breakEven = perUnitNet > 0 ? Math.ceil(fixedCost / perUnitNet) : null;
+    var targetUnits = perUnitNet > 0 ? Math.ceil((targetProfit + fixedCost) / perUnitNet) : null;
+
+    OC.setText('netProfit', OC.won(net));
+    OC.setText('netSub', '실효시급 ' + OC.won(effHourly) + ' · 총 ' + OC.numFmt(totalHours, 1) + '시간 투입');
+    OC.setText('bGross', OC.won(gross));
+    OC.setText('bFee', '−' + OC.won(fee));
+    OC.setText('bPayFee', '−' + OC.won(payFee));
+    OC.setText('bTax', '−' + OC.won(tax));
+    OC.setText('bFixed', '−' + OC.won(fixedCost));
+    OC.setText('bHours', OC.numFmt(totalHours, 1) + '시간');
+    OC.setText('bEff', OC.won(effHourly) + '/시간');
+    OC.setText('sPerUnit', OC.won(perUnitNet));
+    OC.setText('sMargin', gross > 0 ? OC.pct(net / gross * 100) : '—');
+    OC.setText('sBreakEven', breakEven === null ? '불가' : (breakEven === 0 ? '0건 (고정비 없음)' : OC.numFmt(breakEven, 0) + '건'));
+    OC.setText('sTargetUnits', targetUnits === null ? '불가' : OC.numFmt(targetUnits, 0) + '건');
+
+    var minWageMultiple = effHourly > 0 ? effHourly / OC.RATES.minimumWage : 0;
+    var msg;
+    if (units === 0) {
+      msg = '판매 건수를 입력하면 월 순이익과 실효시급이 계산됩니다.';
+    } else if (net <= 0) {
+      msg = '현재 조건에서는 월 순이익이 ' + OC.won(net) + '입니다. 판매가를 올리거나 수수료·고정비·작업시간을 줄여야 합니다.';
+    } else {
+      msg = '월 ' + OC.numFmt(units, 0) + '건 팔면 순이익 ' + OC.won(net) + ', 실효시급 ' + OC.won(effHourly) +
+        '입니다. 2026년 최저임금(10,320원)의 ' + OC.numFmt(minWageMultiple, 2) + '배 수준입니다.' +
+        (targetUnits !== null ? ' 목표 순이익 ' + OC.wonShort(targetProfit) + '을 넘으려면 월 ' + OC.numFmt(targetUnits, 0) + '건이 필요합니다.' : '');
+    }
+    OC.setText('insight', msg);
+  }
+  OC.bind(['price', 'units', 'feeRate', 'paymentFee', 'withholding', 'hoursPerUnit', 'monthlyHours', 'fixedCost', 'targetProfit'], update);
+})();
+</script>
+</body>
+</html>
