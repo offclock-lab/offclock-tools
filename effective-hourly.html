@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실효시급 계산기 — 통근·초과근무 넣은 진짜 시급 | OFFCLOCK Tools</title>
+<meta name="description" content="연봉, 주 근무시간, 초과근무, 통근시간, 준비시간을 넣어 진짜 내 시급(실효시급)을 계산하세요. 세전·세후 실효시급과 최저임금 대비 배수를 보여줍니다.">
+<meta property="og:title" content="실효시급 계산기 | OFFCLOCK Tools">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"실효시급 계산기","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="pill">OFFCLOCK</span><span class="sub">Tools</span></a>
+    <nav class="nav" aria-label="계산기 목록">
+      <a href="effective-hourly.html">실효시급</a>
+      <a href="takehome.html">연봉 실수령액</a>
+      <a href="severance.html">퇴직금</a>
+      <a href="side-hustle-profit.html">부업 수익</a>
+      <a href="ai-roi.html">AI 도입 ROI</a>
+      <a href="minimum-wage.html">최저임금</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero small">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="index.html">홈</a> / 실효시급</div>
+      <h1><span class="lime">실효시급</span> 계산기 — 내 시간의 진짜 가격</h1>
+      <p class="lead">연봉을 '회사에 있는 시간'이 아니라 <strong>출퇴근·초과근무·준비시간까지 포함한 전체 시간</strong>으로 나눠 봅니다.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="calc-grid">
+        <div class="card">
+          <h2>내 조건 입력</h2>
+          <div class="field">
+            <label for="salary">연봉 (세전) <span class="opt">원</span></label>
+            <div class="input-row has-unit">
+              <input id="salary" type="number" inputmode="numeric" min="0" step="100000" value="40000000">
+              <span class="unit">원</span>
+            </div>
+            <div class="chips">
+              <button class="chip" type="button" data-set="salary" data-val="30000000">3,000만</button>
+              <button class="chip" type="button" data-set="salary" data-val="40000000">4,000만</button>
+              <button class="chip" type="button" data-set="salary" data-val="50000000">5,000만</button>
+              <button class="chip" type="button" data-set="salary" data-val="70000000">7,000만</button>
+              <button class="chip" type="button" data-set="salary" data-val="100000000">1억</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="weeklyHours">주 소정근로 <span class="opt">시간</span></label>
+              <div class="input-row has-unit">
+                <input id="weeklyHours" type="number" inputmode="numeric" min="1" max="80" step="1" value="40">
+                <span class="unit">시간</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="overtime">주 평균 추가근무 <span class="opt">시간</span></label>
+              <div class="input-row has-unit">
+                <input id="overtime" type="number" inputmode="numeric" min="0" max="60" step="0.5" value="5">
+                <span class="unit">시간</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="commute">주 통근시간 (왕복) <span class="opt">시간</span></label>
+              <div class="input-row has-unit">
+                <input id="commute" type="number" inputmode="decimal" min="0" max="40" step="0.5" value="5">
+                <span class="unit">시간</span>
+              </div>
+              <div class="hint">예: 왕복 1시간 × 주 5일 = 5시간</div>
+            </div>
+            <div class="field">
+              <label for="prep">주 준비·대기 <span class="opt">시간</span></label>
+              <div class="input-row has-unit">
+                <input id="prep" type="number" inputmode="decimal" min="0" max="40" step="0.5" value="0">
+                <span class="unit">시간</span>
+              </div>
+              <div class="hint">업무 준비·복장·의무 접대 등</div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="leaveDays">연간 유급휴가·휴일 <span class="opt">일</span></label>
+              <div class="input-row has-unit">
+                <input id="leaveDays" type="number" inputmode="numeric" min="0" max="60" step="1" value="15">
+                <span class="unit">일</span>
+              </div>
+              <div class="hint">연차 + 유급 공휴일 등. 연간 근무 주수를 52 − 일수/5로 계산</div>
+            </div>
+            <div class="field">
+              <label for="monthlyCost">월 자동 지출 <span class="opt">원/월</span></label>
+              <div class="input-row has-unit">
+                <input id="monthlyCost" type="number" inputmode="numeric" min="0" step="5000" value="0">
+                <span class="unit">원</span>
+              </div>
+              <div class="hint">업무 때문에 나가는 구독·장비·교통비 등</div>
+            </div>
+          </div>
+
+          <div class="note-box" style="margin-top:16px;font-size:13px">
+            <strong>세후 계산 가정</strong>
+            <ul>
+              <li>비과세 월 20만 원(식대), 부양가족 본인 1인 기준으로 2026년 4대보험·소득세를 추정합니다.</li>
+              <li>정확한 세액은 <a href="takehome.html" style="color:var(--lime)">연봉 실수령액 계산기</a>에서 조건을 바꿔 확인하세요.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="result-card" aria-live="polite">
+          <div class="result-label">세후 실효시급 (추정)</div>
+          <div class="result-main" id="effHourly">—</div>
+          <div class="result-sub" id="effSub">—</div>
+
+          <div class="breakdown">
+            <div class="row"><span class="k">명목 시급 (연봉 ÷ 소정근로)</span><span class="v" id="bNominal">—</span></div>
+            <div class="row"><span class="k">세전 실효시급</span><span class="v" id="bPre">—</span></div>
+            <div class="row"><span class="k">연간 실제 투입시간</span><span class="v" id="bHours">—</span></div>
+            <div class="row"><span class="k">연간 세후 소득 (추정)</span><span class="v" id="bNet">—</span></div>
+            <div class="row"><span class="k">연간 자동 지출 차감</span><span class="v" id="bCost">—</span></div>
+            <div class="row total"><span class="k">명목 대비 실효시급 비율</span><span class="v" id="bRatio">—</span></div>
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini"><div class="k">주당 실제 투입</div><div class="v" id="sWeekly">—</div></div>
+            <div class="mini"><div class="k">연간 투입 주수</div><div class="v" id="sWeeks">—</div></div>
+            <div class="mini"><div class="k">최저임금(10,320원) 대비</div><div class="v" id="sMin">—</div></div>
+            <div class="mini"><div class="k">통근·추가근무가 없었다면</div><div class="v" id="sIdeal">—</div></div>
+          </div>
+
+          <div class="insight" id="insight">—</div>
+          <p class="disclaimer">명목 시급은 연봉을 연간 소정근로시간으로 나눈 값, 실효시급은 실제 투입시간으로 나눈 값입니다. 세후 금액은 2026년 요율 기준 간이 추정입니다.</p>
+        </div>
+      </div>
+
+      <div class="section" style="padding-top:28px">
+        <div class="grid-2">
+          <div>
+            <h2 style="font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px">이 계산이 말해 주는 것</h2>
+            <div class="note-box">
+              <ul>
+                <li>연봉이 같아도 <strong>통근이 길거나 야근이 잦으면</strong> 실효시급은 크게 떨어집니다.</li>
+                <li>이직·재택 협상 때 "연봉 인상률"과 함께 <strong>실효시급 인상률</strong>을 비교해 보세요.</li>
+                <li>부업을 시작할 때도 같은 방법으로 계산합니다 → <a href="side-hustle-profit.html" style="color:var(--lime)">부업 순이익·실효시급 계산기</a></li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <h2 style="font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px">자주 묻는 질문</h2>
+            <details class="faq"><summary>실효시급은 어떻게 계산하나요?</summary>
+              <p>세후 연 소득(추정)에서 업무 관련 지출을 뺀 금액을, (주 소정근로 + 추가근무 + 통근 + 준비시간) × 연간 근무 주수로 나눕니다.</p></details>
+            <details class="faq"><summary>연차·공휴일은 어떻게 반영되나요?</summary>
+              <p>연간 근무 주수를 52주에서 유급휴가·휴일 일수의 1/5을 뺀 값으로 계산합니다. 예를 들어 15일이면 약 49주입니다.</p></details>
+            <details class="faq"><summary>세후 금액이 실제 월급과 조금 다른데요?</summary>
+              <p>연말정산 기준 추정치이며, 자녀·연금계좌·의료비·신용카드 등 추가 공제와 간이세액표 차이 때문에 달라질 수 있습니다.</p></details>
+          </div>
+        </div>
+        <div data-slot="prompt-pack" data-kind="product" style="max-width:520px"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="row">
+      <div>© 2026 OFFCLOCK Tools · 오프클락</div>
+      <div class="links">
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보 처리방침</a>
+        <a href="disclosure.html">제휴·광고 고지</a>
+        <a href="https://offclock-lab.blogspot.com/" target="_blank" rel="noopener">블로그</a>
+        <a href="https://moneycho.gumroad.com/" target="_blank" rel="noopener">Gumroad</a>
+        <a href="mailto:moneycho84@gmail.com">moneycho84@gmail.com</a>
+      </div>
+    </div>
+    <p>이 사이트의 계산 결과는 참고용 정보이며 법률·세무·노무 자문이 아닙니다. 2026년 공식 고시 기준으로 작성했으나, 실제 금액은 개인별 공제·근무 조건에 따라 달라질 수 있습니다.</p>
+  </div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/calc.js"></script>
+<script src="assets/slots.js"></script>
+<script>
+(function () {
+  function update() {
+    var salary = Math.max(0, OC.num('salary', 0));
+    var weeklyHours = Math.max(1, OC.num('weeklyHours', 40));
+    var overtime = Math.max(0, OC.num('overtime', 0));
+    var commute = Math.max(0, OC.num('commute', 0));
+    var prep = Math.max(0, OC.num('prep', 0));
+    var leaveDays = Math.max(0, OC.num('leaveDays', 0));
+    var monthlyCost = Math.max(0, OC.num('monthlyCost', 0));
+
+    var weeks = Math.max(1, 52 - leaveDays / 5);
+    var paidHours = weeklyHours * weeks;
+    var totalHours = (weeklyHours + overtime + commute + prep) * weeks;
+    var t = OC.takeHome({ grossAnnual: salary, nontaxableMonthly: 200000, dependents: 1 });
+    var netAfterCost = t.netAnnual - monthlyCost * 12;
+
+    var nominal = salary > 0 ? salary / paidHours : 0;
+    var preEff = salary > 0 ? salary / totalHours : 0;
+    var afterEff = netAfterCost > 0 ? netAfterCost / totalHours : 0;
+    var idealAfter = netAfterCost > 0 ? netAfterCost / paidHours : 0;
+
+    OC.setText('effHourly', OC.won(afterEff) + ' / 시간');
+    OC.setText('effSub', '세전 실효시급 ' + OC.won(preEff) + ' · 명목시급 ' + OC.won(nominal));
+    OC.setText('bNominal', OC.won(nominal));
+    OC.setText('bPre', OC.won(preEff));
+    OC.setText('bHours', OC.numFmt(totalHours, 0) + '시간 / 년');
+    OC.setText('bNet', OC.wonShort(t.netAnnual));
+    OC.setText('bCost', OC.won(monthlyCost * 12));
+    OC.setText('bRatio', nominal > 0 ? OC.pct(afterEff / nominal * 100) : '—');
+    OC.setText('sWeekly', OC.numFmt(weeklyHours + overtime + commute + prep, 1) + '시간');
+    OC.setText('sWeeks', OC.numFmt(weeks, 1) + '주');
+    OC.setText('sMin', afterEff > 0 ? OC.numFmt(afterEff / OC.RATES.minimumWage, 2) + '배' : '—');
+    OC.setText('sIdeal', OC.won(idealAfter) + ' / 시간');
+
+    var drop = nominal > 0 ? (1 - afterEff / nominal) * 100 : 0;
+    var msg = salary <= 0
+      ? '연봉과 근무 조건을 입력하면 실효시급이 계산됩니다.'
+      : '명목 시급 ' + OC.won(nominal) + '이지만, 통근·추가근무·세금까지 넣으면 실효시급은 ' + OC.won(afterEff) +
+        '입니다. 명목 시급의 ' + OC.pct(afterEff / nominal * 100) + ' 수준(' + OC.numFmt(drop, 1) + '% 하락)입니다.';
+    OC.setText('insight', msg);
+  }
+  OC.bind(['salary', 'weeklyHours', 'overtime', 'commute', 'prep', 'leaveDays', 'monthlyCost'], update);
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-set]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var input = document.getElementById(btn.getAttribute('data-set'));
+      if (input) { input.value = btn.getAttribute('data-val'); input.dispatchEvent(new Event('input')); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
