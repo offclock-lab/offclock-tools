@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI기본법 자가진단 체크리스트 (고지·표시 의무 3분 판정) | OFFCLOCK Tools</title>
+<meta name="description" content="2026년 1월 22일 시행된 인공지능기본법. 5개 질문으로 우리 서비스가 사전 고지·결과물 표시·고영향 AI 의무 대상인지 판정하고, 과태료 기준과 지금 할 일을 체크리스트로 정리합니다. 무료.">
+<meta property="og:title" content="AI기본법 자가진단 체크리스트 | OFFCLOCK Tools">
+<meta property="og:description" content="5개 질문으로 고지·표시·고영향 의무 대상을 판정합니다. 과태료 기준과 계도기간의 실제 의미까지.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="canonical" href="https://offclock-lab.github.io/offclock-tools/ai-act-kit.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:site_name" content="OFFCLOCK Tools">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://offclock-lab.github.io/offclock-tools/ai-act-kit.html">
+<meta property="og:image" content="https://offclock-lab.github.io/offclock-tools/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OFFCLOCK Tools — AI기본법 자가진단 체크리스트">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI기본법 자가진단 체크리스트 | OFFCLOCK Tools">
+<meta name="twitter:description" content="5개 질문으로 사전 고지·결과물 표시·고영향 AI 의무 대상을 판정합니다.">
+<meta name="twitter:image" content="https://offclock-lab.github.io/offclock-tools/assets/og-cover.png">
+<link rel="alternate" type="text/plain" href="https://offclock-lab.github.io/offclock-tools/llms.txt" title="llms.txt">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AI기본법 자가진단 체크리스트",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko-KR",
+  "url": "https://offclock-lab.github.io/offclock-tools/ai-act-kit.html",
+  "description": "5개 질문으로 인공지능기본법상 사전 고지(제31조①)·결과물 표시(제31조②③)·고영향 AI(제33·34조) 의무 대상을 판정하고 우선순위 체크리스트를 만듭니다.",
+  "isPartOf": { "@id": "https://offclock-lab.github.io/offclock-tools/#website" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "사전 고지 의무 판정(과태료 1차 500만 원)",
+    "생성형 AI 결과물 표시 의무 판정",
+    "딥페이크성 콘텐츠 고지 판정",
+    "고영향 AI 해당 여부와 사전 검토",
+    "우선순위 체크리스트 자동 생성"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://offclock-lab.github.io/offclock-tools/ai-act-kit.html#breadcrumb",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://offclock-lab.github.io/offclock-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "AI기본법 자가진단", "item": "https://offclock-lab.github.io/offclock-tools/ai-act-kit.html" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://offclock-lab.github.io/offclock-tools/ai-act-kit.html#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "AI기본법 계도기간은 언제 끝나나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "과학기술정보통신부는 2026년 1월 21일 최소 1년 이상 계도기간을 두겠다고 발표했습니다. 시행일(2026년 1월 22일)부터 1년을 세면 2027년 1월 22일이 가장 이른 종료 시점이지만, 공식 종료일은 아직 발표되지 않았습니다. 계도기간은 법령의 유예 조항이 아니라 행정 운영 방침이어서 의무는 2026년 1월 22일부터 이미 발생해 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "고지를 안 하면 과태료가 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "사전 고지 미이행은 법 제43조 제1항 제1호에 따라 1차 500만 원, 2차 1,000만 원, 3차 이상 1,500만 원입니다(시행령 별표 2). 최근 2년 안에 같은 위반으로 처분을 받았을 때 차수가 올라갑니다. 중소기업·벤처기업·소상공인이거나 시정 노력이 인정되면 2분의 1 범위에서 감경될 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AI로 만든 이미지에 표시를 안 하면 바로 과태료인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 생성물 표시(제31조 제2항)와 딥페이크 고지(제31조 제3항) 위반은 곧바로 과태료가 아니라 사실조사와 중지·시정명령을 거쳐, 그 명령을 이행하지 않을 때 과태료(1차 1,000만 원) 대상이 됩니다. 다만 의무 자체는 2026년 1월 22일부터 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "사전 고지는 어떤 방법으로 해야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "시행령 제23조 제1항이 네 가지 방법을 정합니다. ① 제품에 직접 기재하거나 계약서·사용설명서·이용약관에 기재 ② 이용자 화면·단말기에 표시 ③ 제품을 제공하는 장소에 알아보기 쉽게 게시 ④ 과기정통부 장관이 인정하는 방법. 챗봇이면 첫 화면에 표시하는 ②가 가장 확실합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "직원이 업무에 AI를 쓰는 것도 규제 대상인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "내부적으로만 쓰고 결과물이 외부에 나가지 않는다면 고지·표시 의무는 대부분 해당하지 않습니다. 다만 내부 사용규정과 사용 기록을 남겨 두면 나중에 사실조사를 받을 때 시정 노력의 증빙이 되고, 감경 사유로 쓰일 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "고영향 AI는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "인간의 생명·신체 안전이나 기본권에 중대한 영향을 미칠 수 있는 AI로, 채용·평가, 대출 심사, 의료, 교육 기회 판단 등이 대표적입니다. 고영향 AI 사업자는 사전 자체 검토(제33조), 위험 관리·이용자 설명·사람의 관리감독·문서화(제34조) 의무를 집니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="pill">OFFCLOCK</span><span class="sub">Tools</span></a>
+    <nav class="nav" aria-label="계산기 목록">
+      <a href="effective-hourly.html">실효시급</a>
+      <a href="takehome.html">연봉 실수령액</a>
+      <a href="severance.html">퇴직금</a>
+      <a href="side-hustle-profit.html">부업 수익</a>
+      <a href="ai-roi.html">AI 도입 ROI</a>
+      <a href="minimum-wage.html">최저임금</a>
+      <a href="payroll-2027.html">2027 인건비</a>
+      <a href="ai-act-kit.html" class="on">AI기본법 진단</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero small">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="index.html">홈</a> / AI기본법 자가진단</div>
+      <h1>AI기본법 <span class="lime">자가진단</span> 체크리스트</h1>
+      <p class="lead">인공지능기본법은 2026년 1월 22일 시행됐고, 정부가 둔 <strong>최소 1년</strong>의 계도기간은 <strong>2027년 1월 22일</strong>이 가장 이른 종료 시점입니다. 다섯 개 질문으로 우리 서비스가 고지·표시·고영향 의무 대상인지 확인하고, 지금 할 일을 순서대로 정리하세요.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="calc-grid">
+        <div class="card">
+          <h2>다섯 개 질문</h2>
+          <p class="hint" style="margin-bottom:14px">정확한 판정이 아니라 3분 안에 방향을 잡기 위한 간이 진단입니다. 답을 바꾸면 오른쪽 체크리스트가 바로 바뀝니다.</p>
+
+          <div class="field" data-q="q1">
+            <label>1. 고객이 우리 서비스에서 AI를 직접 쓰나요? <span class="opt">챗봇·AI 검색·생성 기능</span></label>
+            <div class="chips">
+              <button class="chip" type="button" data-ans="yes">예</button>
+              <button class="chip" type="button" data-ans="no">아니오</button>
+            </div>
+          </div>
+
+          <div class="field" data-q="q2">
+            <label>2. 생성형 AI로 만든 결과물이 외부로 나가나요? <span class="opt">상세페이지·SNS·고객 전달</span></label>
+            <div class="chips">
+              <button class="chip" type="button" data-ans="yes">예</button>
+              <button class="chip" type="button" data-ans="no">아니오</button>
+            </div>
+          </div>
+
+          <div class="field" data-q="q3">
+            <label>3. 실제와 구분하기 어려운 가상 이미지·영상·음성을 다루나요? <span class="opt">딥페이크·가상 모델</span></label>
+            <div class="chips">
+              <button class="chip" type="button" data-ans="yes">예</button>
+              <button class="chip" type="button" data-ans="no">아니오</button>
+            </div>
+          </div>
+
+          <div class="field" data-q="q4">
+            <label>4. 사람의 권리·기회를 정하는 판단에 AI를 쓰나요? <span class="opt">채용·평가·대출·의료·교육</span></label>
+            <div class="chips">
+              <button class="chip" type="button" data-ans="yes">예</button>
+              <button class="chip" type="button" data-ans="no">아니오</button>
+            </div>
+          </div>
+
+          <div class="field" data-q="q5">
+            <label>5. 직원이 업무에 AI를 쓰나요? <span class="opt">내부 사용만 하는 경우</span></label>
+            <div class="chips">
+              <button class="chip" type="button" data-ans="yes">예</button>
+              <button class="chip" type="button" data-ans="no">아니오</button>
+            </div>
+          </div>
+
+          <div class="note-box" style="margin-top:16px;font-size:13px">
+            <strong>판정에 쓰는 기준</strong>
+            <ul>
+              <li>사전 고지 — 법 제31조①, 시행령 제23조①. 고영향·생성형 AI 제품·서비스를 제공할 때</li>
+              <li>결과물 표시 — 법 제31조②, 시행령 제23조②. 생성형 AI 결과물에</li>
+              <li>가상 결과물 고지 — 법 제31조③, 시행령 제23조③. 실제와 구분 어려운 음향·이미지·영상</li>
+              <li>고영향 AI — 법 제33조(사전 검토)·제34조(위험관리·설명·감독·문서화)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="result-card" aria-live="polite">
+          <div class="result-label">진단 결과</div>
+          <div class="result-main" id="verdict" style="font-size:clamp(24px,3.4vw,32px)">답을 선택하세요</div>
+          <div class="result-sub" id="verdictSub">다섯 개 질문에 답하면 우선순위 체크리스트가 나옵니다.</div>
+
+          <div class="breakdown">
+            <div class="row"><span class="k">사전 고지 의무</span><span class="v" id="sNotice">—</span></div>
+            <div class="row"><span class="k">결과물 표시 의무</span><span class="v" id="sLabel">—</span></div>
+            <div class="row"><span class="k">고영향 AI 의무</span><span class="v" id="sHigh">—</span></div>
+            <div class="row"><span class="k">직접 과태료 대상</span><span class="v" id="sPenalty">—</span></div>
+            <div class="row total"><span class="k">지금 할 일</span><span class="v" id="sCount">—</span></div>
+          </div>
+
+          <div class="insight" id="insight">계도기간은 의무를 미루지 않습니다. 의무는 2026년 1월 22일부터 이미 발생해 있습니다.</div>
+          <p class="disclaimer">이 진단은 공개된 법령 조문을 기준으로 한 간이 판정이며 법률 자문이 아닙니다. 실제 적용 여부는 서비스 구조에 따라 달라지므로 과기정통부 지원데스크나 전문가에게 확인하세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 style="font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px">우선순위 체크리스트</h2>
+      <p class="hint" style="margin-bottom:12px">해당하는 항목만 나옵니다. 각 항목 옆 조문으로 근거를 확인할 수 있습니다.</p>
+      <div id="actions" class="grid-2"></div>
+      <div class="cta-box" id="kitCta">
+        <div class="t">OFFCLOCK · AI기본법 대응 스타터 킷</div>
+        <p>문서 8종(이용약관 고지 조항·화면 고지 문구·매장 게시·결과물 표시 가이드·내부 사용규정·고영향 AI 사전검토서·서약서·대장 작성 가이드) + 인벤토리·자기진단 엑셀 + 이미지 표시 스크립트 + 가이드 14쪽(39,000원 예정). 판매 페이지를 준비하고 있습니다.</p>
+        <a class="btn" href="mailto:moneycho84@gmail.com?subject=%5BAI%EA%B8%B0%EB%B3%B8%EB%B2%95%20%ED%82%A4%ED%8A%B8%5D%20%EC%95%88%EB%82%B4%20%EC%9A%94%EC%B2%AD">출시 안내 받기</a>
+      </div>
+      <div data-slot="ai-act-kit" data-kind="product"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap prose">
+      <h2>계도기간 1년, 정확히 무엇이 미뤄지나</h2>
+      <p>과기정통부는 법 시행 전날인 2026년 1월 21일, 최소 1년 이상 사실조사와 과태료 부과를 자제하겠다고 밝혔습니다. 시행일부터 1년을 세면 2027년 1월 22일이 가장 이른 종료 시점이지만, 공식 종료일은 아직 발표되지 않았습니다. 중요한 것은 계도기간이 <strong>법령의 유예 조항이 아니라는 점</strong>입니다. 법률과 시행령에는 '계도'라는 제도가 없고, 부칙에도 적용 유예 규정이 없습니다. 미뤄지는 것은 의무가 아니라 집행입니다.</p>
+      <p>그래서 세 가지는 계도기간에도 그대로 남습니다. 첫째, 민사·계약 책임입니다. 고지 없이 AI 결과물을 제공해 이용자에게 손해가 생겼다면, 과태료를 면했다는 사정이 손해배상 책임을 없애지 않습니다. 둘째, 종료 후의 출발점입니다. 위반 상태를 그대로 두고 계도기간이 끝나면 그 상태가 사실조사의 시작점이 됩니다. 셋째, 인명사고·인권 침해처럼 중대한 사안은 계도기간에도 사실조사 대상입니다.</p>
+
+      <h2>과태료는 세 줄뿐입니다</h2>
+      <table class="data-table">
+        <thead><tr><th>위반</th><th>근거</th><th class="num">1차</th><th class="num">2차</th><th class="num">3차 이상</th></tr></thead>
+        <tbody>
+          <tr><td>AI 기반 서비스라는 사실 사전 고지 미이행</td><td>제31조① · 제43조①1</td><td class="num">500만 원</td><td class="num">1,000만 원</td><td class="num">1,500만 원</td></tr>
+          <tr><td>국내대리인 미지정</td><td>제36조① · 제43조①2</td><td class="num">2,000만 원</td><td class="num">2,000만 원</td><td class="num">2,000만 원</td></tr>
+          <tr><td>중지·시정명령 불이행</td><td>제40조③ · 제43조①3</td><td class="num">1,000만 원</td><td class="num">2,000만 원</td><td class="num">3,000만 원</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:10px">결과물 표시(제31조②)나 고영향 AI 책무(제34조①)를 어겼다고 바로 과태료가 나오지는 않습니다. 사실조사와 시정명령을 거쳐, 그 명령을 이행하지 않을 때 마지막 줄이 적용됩니다. 반대로 <strong>사전 고지는 조사 절차 없이 곧바로 과태료로 직행하는 유일한 투명성 조항</strong>입니다. 비용이 거의 들지 않으니 가장 먼저 처리할 항목입니다.</p>
+      <p>차수 가중은 최근 2년 안에 같은 위반으로 처분을 받았을 때 적용되고, 중소기업·벤처기업·소상공인이거나 사소한 부주의, 시정 노력이 인정되면 2분의 1 범위에서 감경될 수 있습니다(시행령 별표 2 제1호). 조문이 "줄여 부과할 수 있다"이므로 반드시 줄어든다는 뜻은 아닙니다.</p>
+
+      <h2>고지와 표시, 실무에서는 이렇게</h2>
+      <h3>사전 고지 — 첫 화면 한 줄</h3>
+      <p>시행령 제23조①은 네 가지 방법을 제시합니다. 제품에 직접 기재하거나 계약서·이용약관에 넣는 방법, 이용자 화면·단말기에 표시하는 방법, 제공 장소에 게시하는 방법, 과기정통부 장관이 인정하는 방법입니다. 챗봇이라면 첫 질문을 입력하기 전에 보이는 자리에 한 줄 넣는 것이 가장 확실합니다. "이 대화는 AI가 답변합니다" 같은 문장이면 충분합니다.</p>
+      <h3>결과물 표시 — 사람이 보는 표시 또는 기계가 읽는 메타데이터</h3>
+      <p>시행령 제23조②는 사람이 인식할 수 있는 방법과 기계가 판독할 수 있는 방법 중 하나를 쓰도록 합니다. 기계 판독 방식을 택했다면 생성형 AI 결과물이라는 사실을 한 번 이상 안내 문구나 음성으로 알려야 합니다. 이미지라면 배지와 함께 IPTC 메타데이터(<code>Iptc4xmpExt:DigitalSourceType = trainedAlgorithmicMedia</code>)를 넣는 방식이 통합니다.</p>
+      <h3>기록 — 감경의 증빙</h3>
+      <p>무엇을 어디에 썼고 어떤 조치를 했는지 남겨 두면, 나중에 문제가 됐을 때 시정 노력의 근거가 됩니다. 엑셀 한 장이면 시작할 수 있습니다.</p>
+
+      <h2>이 진단이 다루지 않는 것</h2>
+      <ul>
+        <li>해외 사업자의 국내대리인 지정 기준 판단(매출·이용자 규모 요건)</li>
+        <li>대규모 언어모델의 안전성 확보 의무(제32조) 해당 여부 — 학습 연산량과 위험 요건을 함께 봐야 합니다</li>
+        <li>법률 의견, 감사 대응, 인증 취득</li>
+      </ul>
+      <p>필요하면 <a href="ai-roi.html">AI 도입 ROI 계산기</a>로 도입 비용과 절감 효과를 함께 따져 보세요.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 style="font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:12px">자주 묻는 질문</h2>
+      <details class="faq"><summary>AI기본법 계도기간은 언제 끝나나요?</summary>
+        <p>과학기술정보통신부는 2026년 1월 21일 최소 1년 이상 계도기간을 두겠다고 발표했습니다. 시행일(2026년 1월 22일)부터 1년을 세면 2027년 1월 22일이 가장 이른 종료 시점이지만, 공식 종료일은 아직 발표되지 않았습니다. 계도기간은 법령의 유예 조항이 아니라 행정 운영 방침이어서 의무는 2026년 1월 22일부터 이미 발생해 있습니다.</p></details>
+      <details class="faq"><summary>고지를 안 하면 과태료가 얼마인가요?</summary>
+        <p>사전 고지 미이행은 법 제43조 제1항 제1호에 따라 1차 500만 원, 2차 1,000만 원, 3차 이상 1,500만 원입니다(시행령 별표 2). 최근 2년 안에 같은 위반으로 처분을 받았을 때 차수가 올라갑니다. 중소기업·벤처기업·소상공인이거나 시정 노력이 인정되면 2분의 1 범위에서 감경될 수 있습니다.</p></details>
+      <details class="faq"><summary>AI로 만든 이미지에 표시를 안 하면 바로 과태료인가요?</summary>
+        <p>아닙니다. 생성물 표시(제31조 제2항)와 딥페이크 고지(제31조 제3항) 위반은 곧바로 과태료가 아니라 사실조사와 중지·시정명령을 거쳐, 그 명령을 이행하지 않을 때 과태료(1차 1,000만 원) 대상이 됩니다. 다만 의무 자체는 2026년 1월 22일부터 있습니다.</p></details>
+      <details class="faq"><summary>사전 고지는 어떤 방법으로 해야 하나요?</summary>
+        <p>시행령 제23조 제1항이 네 가지 방법을 정합니다. ① 제품에 직접 기재하거나 계약서·사용설명서·이용약관에 기재 ② 이용자 화면·단말기에 표시 ③ 제품을 제공하는 장소에 알아보기 쉽게 게시 ④ 과기정통부 장관이 인정하는 방법. 챗봇이면 첫 화면에 표시하는 ②가 가장 확실합니다.</p></details>
+      <details class="faq"><summary>직원이 업무에 AI를 쓰는 것도 규제 대상인가요?</summary>
+        <p>내부적으로만 쓰고 결과물이 외부에 나가지 않는다면 고지·표시 의무는 대부분 해당하지 않습니다. 다만 내부 사용규정과 사용 기록을 남겨 두면 나중에 사실조사를 받을 때 시정 노력의 증빙이 되고, 감경 사유로 쓰일 수 있습니다.</p></details>
+      <details class="faq"><summary>고영향 AI는 무엇인가요?</summary>
+        <p>인간의 생명·신체 안전이나 기본권에 중대한 영향을 미칠 수 있는 AI로, 채용·평가, 대출 심사, 의료, 교육 기회 판단 등이 대표적입니다. 고영향 AI 사업자는 사전 자체 검토(제33조), 위험 관리·이용자 설명·사람의 관리감독·문서화(제34조) 의무를 집니다.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="row">
+      <div>© 2026 OFFCLOCK Tools · 오프클락</div>
+      <div class="links">
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보 처리방침</a>
+        <a href="disclosure.html">제휴·광고 고지</a>
+        <a href="https://offclock-lab.blogspot.com/" target="_blank" rel="noopener">블로그</a>
+        <a href="https://moneycho.gumroad.com/" target="_blank" rel="noopener">Gumroad</a>
+        <a href="mailto:moneycho84@gmail.com">moneycho84@gmail.com</a>
+      </div>
+    </div>
+    <p>법령 기준일 2026-12-16. 인공지능 발전과 신뢰 기반 조성 등에 관한 기본법(2026-01-22 시행) 및 시행령 제23조·별표 2를 공개 원문으로 확인해 정리했습니다. 이 페이지는 법률 자문이 아닙니다.</p>
+  </div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/slots.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var answers = { q1: '', q2: '', q3: '', q4: '', q5: '' };
+
+  var ACTIONS = {
+    q1: {
+      title: '사전 고지 — AI 기반 서비스임을 미리 알리기',
+      law: '법 제31조① · 시행령 제23조① · 과태료 1차 500만 원',
+      body: '챗봇·생성 기능의 첫 화면, 이용약관, 제공 장소 게시 중 하나로 "AI에 기반해 운용됩니다"를 첫 사용 전에 보이게 넣습니다. 조사 절차 없이 바로 과태료가 붙는 유일한 조항입니다.',
+      doc: '문서 02 화면 고지 문구 · 01 이용약관 고지 조항 · 03 매장 게시 문구'
+    },
+    q2: {
+      title: '결과물 표시 — 생성형 AI가 만들었다는 표시',
+      law: '법 제31조② · 시행령 제23조②',
+      body: '배지·캡션 같은 사람이 보는 표시나, IPTC 메타데이터 같은 기계 판독 표시 중 하나를 넣습니다. 기계 판독만 쓸 때는 안내 문구를 1회 이상 함께 보여야 합니다.',
+      doc: '문서 04 결과물 표시 가이드 · tools/ai_label.py'
+    },
+    q3: {
+      title: '가상 결과물 고지 — 딥페이크성 콘텐츠 표시',
+      law: '법 제31조③ · 시행령 제23조③',
+      body: '실제와 구분하기 어려운 음향·이미지·영상에는 이용자가 명확히 알아볼 수 있는 방식으로 고지하거나 표시합니다. 게시물 설명, 화면 자막, 메타데이터 중 최소 두 가지를 권합니다.',
+      doc: '문서 04 결과물 표시 가이드(이미지·영상·음성별 예외)'
+    },
+    q4: {
+      title: '고영향 AI — 사전 검토와 문서화',
+      law: '법 제33조(사전 검토) · 제34조(위험관리·설명·감독·문서화)',
+      body: '사람의 권리·기회에 영향을 주는 판단에 AI를 쓴다면, 도입 전 자체 검토서를 쓰고 위험 완화책·사람의 관리감독 절차·이용자 설명 방식을 문서로 남깁니다. 사전 검토 의무는 과태료 대상은 아니지만 고영향 확인 절차의 판단 자료가 됩니다.',
+      doc: '문서 06 고영향 AI 사전검토서(작성 예시 포함)'
+    },
+    q5: {
+      title: '내부 정비 — 사용규정·기록·교육',
+      law: '법정 의무는 아니지만 감경·소명 자료',
+      body: '승인 절차, 금지 정보, 고지·기록 규칙을 담은 내부 사용규정과 임직원 서약·교육 기록, AI 활용 대장을 만들어 둡니다. 사실조사를 받을 때 시정 노력의 증빙이 됩니다.',
+      doc: '문서 05 내부 AI 사용규정 · 07 서약서 · 08 대장 작성 가이드 · 인벤토리 엑셀'
+    }
+  };
+
+  function setChip(group, value) {
+    var wrap = document.querySelector('[data-q="' + group + '"]');
+    Array.prototype.forEach.call(wrap.querySelectorAll('.chip'), function (b) {
+      var on = b.getAttribute('data-ans') === value;
+      b.style.background = on ? 'var(--lime)' : '';
+      b.style.color = on ? '#0A0A0E' : '';
+      b.style.borderColor = on ? 'var(--lime)' : '';
+      b.style.fontWeight = on ? '800' : '';
+    });
+  }
+
+  function render() {
+    var yes = function (k) { return answers[k] === 'yes'; };
+    var answered = Object.keys(answers).filter(function (k) { return answers[k]; }).length;
+
+    el('sNotice').textContent = yes('q1') ? '필요' : (answered ? '해당 없음' : '—');
+    el('sLabel').textContent = (yes('q2') || yes('q3')) ? '필요' : (answered ? '해당 없음' : '—');
+    el('sHigh').textContent = yes('q4') ? '필요' : (answered ? '해당 없음' : '—');
+
+    var direct = yes('q1');
+    el('sPenalty').textContent = direct ? '있음 (1차 500만 원)' : (answered ? '표시·고영향은 시정명령 경로' : '—');
+
+    var keys = ['q1', 'q2', 'q3', 'q4', 'q5'].filter(yes);
+    el('sCount').textContent = answered ? keys.length + '개 항목' : '—';
+
+    var verdict, sub;
+    if (!answered) {
+      verdict = '답을 선택하세요';
+      sub = '다섯 개 질문에 답하면 우선순위 체크리스트가 나옵니다.';
+    } else if (direct) {
+      verdict = '사전 고지 의무 있음';
+      sub = '직접 과태료 대상입니다(1차 500만 원). 고지 1줄을 가장 먼저 넣으세요.';
+    } else if (yes('q2') || yes('q3') || yes('q4')) {
+      verdict = '표시·문서 의무 중심';
+      sub = '고지는 해당 없지만 표시·고영향 의무가 있습니다. 시정명령을 받기 전에 정리하면 됩니다.';
+    } else if (yes('q5')) {
+      verdict = '내부 정비만 필요';
+      sub = '외부 고지·표시 의무는 해당 없습니다. 사용규정과 기록을 남겨 두세요.';
+    } else {
+      verdict = '현재 해당 의무 없음';
+      sub = 'AI 기능을 새로 넣을 때 다시 진단해 보세요.';
+    }
+    el('verdict').textContent = verdict;
+    el('verdictSub').textContent = sub;
+
+    var map = { q1: '1순위', q2: '2순위', q3: '2순위', q4: '1순위', q5: '3순위' };
+    el('actions').innerHTML = keys.length ? keys.map(function (k) {
+      var a = ACTIONS[k];
+      return '<div class="note-box"><strong style="color:var(--lime);font-size:12px;letter-spacing:.06em">' + map[k] + '</strong>' +
+        '<div style="font-size:16px;font-weight:800;color:var(--ink);margin:6px 0 4px">' + a.title + '</div>' +
+        '<div style="font-size:12px;color:var(--lime);margin-bottom:8px">' + a.law + '</div>' +
+        '<div style="font-size:13.5px;line-height:1.65">' + a.body + '</div>' +
+        '<div style="font-size:12px;color:var(--dim);margin-top:8px">필요한 문서 — ' + a.doc + '</div></div>';
+    }).join('') : '<div class="note-box">해당 항목이 없으면 이 칸이 비어 있습니다. 위 질문에서 "예"를 골라 보세요.</div>';
+
+    var insight;
+    if (direct) {
+      insight = '<b style="color:#FF9C9C">먼저 고지 1줄</b> — 사전 고지는 사실조사 없이 과태료로 이어지는 유일한 항목입니다. 화면 문구 교체만으로 끝낼 수 있습니다.';
+    } else if (keys.length) {
+      insight = '<b style="color:#C8FF00">계도기간은 의무를 미루지 않습니다</b> — 의무는 2026년 1월 22일부터 발생해 있습니다. 지금 정리하면 종료 후 조사의 출발점을 없앨 수 있습니다.';
+    } else {
+      insight = '계도기간은 의무를 미루지 않습니다. 의무는 2026년 1월 22일부터 이미 발생해 있습니다.';
+    }
+    el('insight').innerHTML = insight;
+  }
+
+  function el(id) { return document.getElementById(id); }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-q] .chip'), function (btn) {
+    btn.addEventListener('click', function () {
+      var group = btn.closest('[data-q]').getAttribute('data-q');
+      answers[group] = btn.getAttribute('data-ans');
+      setChip(group, answers[group]);
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
