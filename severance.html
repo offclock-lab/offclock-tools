@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퇴직금 계산기 — 2026년 기준 법정 퇴직금 | OFFCLOCK Tools</title>
+<meta name="description" content="입사일·퇴사일과 최근 3개월 임금으로 퇴직금을 계산하세요. 1일 평균임금, 재직일수, 퇴직금 산정 공식을 함께 보여줍니다.">
+<meta property="og:title" content="퇴직금 계산기 | OFFCLOCK Tools">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"퇴직금 계산기","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="pill">OFFCLOCK</span><span class="sub">Tools</span></a>
+    <nav class="nav" aria-label="계산기 목록">
+      <a href="effective-hourly.html">실효시급</a>
+      <a href="takehome.html">연봉 실수령액</a>
+      <a href="severance.html">퇴직금</a>
+      <a href="side-hustle-profit.html">부업 수익</a>
+      <a href="ai-roi.html">AI 도입 ROI</a>
+      <a href="minimum-wage.html">최저임금</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero small">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="index.html">홈</a> / 퇴직금</div>
+      <h1><span class="lime">퇴직금</span> 계산기</h1>
+      <p class="lead">최근 3개월 임금으로 1일 평균임금을 구하고, 재직일수에 맞춰 법정 퇴직금을 계산합니다. 1년 미만이면 자동으로 안내합니다.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="calc-grid">
+        <div class="card">
+          <h2>재직 정보 입력</h2>
+          <div class="field-row">
+            <div class="field">
+              <label for="joinDate">입사일</label>
+              <div class="input-row"><input id="joinDate" type="date" value="2023-01-01"></div>
+            </div>
+            <div class="field">
+              <label for="leaveDate">퇴사일</label>
+              <div class="input-row"><input id="leaveDate" type="date" value="2026-12-31"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="monthlySalary">월 급여 (세전) <span class="opt">원/월</span></label>
+            <div class="input-row has-unit">
+              <input id="monthlySalary" type="number" inputmode="numeric" min="0" step="100000" value="3500000">
+              <span class="unit">원</span>
+            </div>
+            <div class="chips">
+              <button class="chip" type="button" data-set="monthlySalary" data-val="2500000">250만</button>
+              <button class="chip" type="button" data-set="monthlySalary" data-val="3000000">300만</button>
+              <button class="chip" type="button" data-set="monthlySalary" data-val="3500000">350만</button>
+              <button class="chip" type="button" data-set="monthlySalary" data-val="5000000">500만</button>
+              <button class="chip" type="button" data-set="monthlySalary" data-val="8000000">800만</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="bonus3m">최근 3개월 상여·수당 합계 <span class="opt">원</span></label>
+            <div class="input-row has-unit">
+              <input id="bonus3m" type="number" inputmode="numeric" min="0" step="100000" value="1000000">
+              <span class="unit">원</span>
+            </div>
+            <div class="hint">최근 3개월 동안 받은 상여금·연차수당·식대 등 급여 외 임금의 합계. 없으면 0.</div>
+          </div>
+
+          <div class="note-box" style="margin-top:16px;font-size:13px">
+            <strong>계산 방식</strong>
+            <ul>
+              <li>최근 3개월 임금 총액 = 월 급여 × 3 + 상여·수당 합계</li>
+              <li>1일 평균임금 = 최근 3개월 임금 총액 ÷ 퇴사일 직전 3개월의 일수</li>
+              <li>퇴직금 = 1일 평균임금 × 30 × (재직일수 ÷ 365)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="result-card" aria-live="polite">
+          <div class="result-label">예상 퇴직금 (세전)</div>
+          <div class="result-main" id="severance">—</div>
+          <div class="result-sub" id="severanceSub">—</div>
+
+          <div class="breakdown">
+            <div class="row"><span class="k">최근 3개월 임금 총액</span><span class="v" id="bWage3m">—</span></div>
+            <div class="row"><span class="k">최근 3개월 일수</span><span class="v" id="bDays3m">—</span></div>
+            <div class="row"><span class="k">1일 평균임금</span><span class="v" id="bAvgDaily">—</span></div>
+            <div class="row"><span class="k">재직일수</span><span class="v" id="bTenure">—</span></div>
+            <div class="row"><span class="k">재직기간</span><span class="v" id="bTenureYM">—</span></div>
+            <div class="row total"><span class="k">30일분 × 재직비율</span><span class="v" id="bFormula">—</span></div>
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini"><div class="k">1년 미만 근무</div><div class="v" id="sEligible">—</div></div>
+            <div class="mini"><div class="k">월급 기준 배수</div><div class="v" id="sMonths">—</div></div>
+          </div>
+
+          <div class="insight" id="insight">—</div>
+          <p class="disclaimer">법정 퇴직금의 참고용 추정치입니다. 1일 평균임금이 통상임금보다 적으면 통상임금으로 계산해야 하며, 퇴직소득세·IRP 이체 등은 별도입니다. 실제 지급액은 회사·노무사와 확인하세요.</p>
+        </div>
+      </div>
+
+      <div class="section" style="padding-top:28px">
+        <div class="grid-2">
+          <div>
+            <h2 style="font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px">알아두면 챙기는 퇴직금</h2>
+            <div class="note-box">
+              <ul>
+                <li><strong>자격</strong>: 1년 이상 계속 근로, 주 15시간 이상(4주 평균) 근무.</li>
+                <li><strong>기준</strong>: 퇴사 전 3개월 동안 지급된 임금 총액. 상여·연차수당·식대 등도 포함해 계산합니다.</li>
+                <li><strong>주의</strong>: 평균임금이 통상임금보다 적으면 통상임금으로 계산해야 합니다.</li>
+                <li><strong>지급 기한</strong>: 원칙적으로 퇴직일로부터 14일 이내.</li>
+                <li>퇴직금은 퇴직소득세 과세 대상이며, IRP로 받으면 과세 이연 효과가 있습니다.</li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <h2 style="font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px">자주 묻는 질문</h2>
+            <details class="faq"><summary>1년 미만이면 퇴직금이 없나요?</summary>
+              <p>네. 계속 근로기간이 1년 이상이어야 법정 퇴직금이 발생합니다. 다만 취업규칙·근로계약에 별도 규정이 있으면 확인하세요.</p></details>
+            <details class="faq"><summary>상여금은 모두 포함되나요?</summary>
+              <p>퇴사 전 3개월 안에 지급된 임금성 상여금이 평균임금 산정에 포함됩니다. 지급 주기와 성격에 따라 달라질 수 있어 급여명세서 확인이 필요합니다.</p></details>
+            <details class="faq"><summary>퇴직금에 세금이 얼마나 붙나요?</summary>
+              <p>퇴직소득세는 근무기간·퇴직금 규모에 따라 달라집니다. 이 계산기는 세전 금액만 계산합니다.</p></details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="row">
+      <div>© 2026 OFFCLOCK Tools · 오프클락</div>
+      <div class="links">
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보 처리방침</a>
+        <a href="disclosure.html">제휴·광고 고지</a>
+        <a href="https://offclock-lab.blogspot.com/" target="_blank" rel="noopener">블로그</a>
+        <a href="https://moneycho.gumroad.com/" target="_blank" rel="noopener">Gumroad</a>
+        <a href="mailto:moneycho84@gmail.com">moneycho84@gmail.com</a>
+      </div>
+    </div>
+    <p>이 사이트의 계산 결과는 참고용 정보이며 법률·세무·노무 자문이 아닙니다. 2026년 공식 고시 기준으로 작성했으나, 실제 금액은 개인별 공제·근무 조건에 따라 달라질 수 있습니다.</p>
+  </div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/calc.js"></script>
+<script src="assets/slots.js"></script>
+<script>
+(function () {
+  function update() {
+    var join = OC.toDate('joinDate');
+    var leave = OC.toDate('leaveDate');
+    var monthly = Math.max(0, OC.num('monthlySalary', 0));
+    var bonus = Math.max(0, OC.num('bonus3m', 0));
+
+    if (!join || !leave || leave <= join) {
+      OC.setText('severance', '—');
+      OC.setText('severanceSub', '입사일과 퇴사일을 확인해 주세요.');
+      OC.setText('insight', '퇴사일은 입사일보다 뒤여야 합니다.');
+      return;
+    }
+
+    var tenureDays = OC.diffDays(join, leave);
+    var threeBefore = OC.addMonths(leave, -3);
+    var days3m = OC.diffDays(threeBefore, leave);
+    var wage3m = monthly * 3 + bonus;
+    var avgDaily = days3m > 0 ? wage3m / days3m : 0;
+    var eligible = tenureDays >= 365;
+    var severance = eligible ? avgDaily * 30 * (tenureDays / 365) : 0;
+
+    var years = Math.floor(tenureDays / 365);
+    var months = Math.floor((tenureDays % 365) / 30.44);
+
+    OC.setText('severance', eligible ? OC.won(severance) : '해당 없음');
+    OC.setText('severanceSub', eligible
+      ? '재직 ' + years + '년 ' + months + '개월 (' + OC.numFmt(tenureDays, 0) + '일) · 1일 평균임금 ' + OC.won(avgDaily)
+      : '계속 근로기간 ' + OC.numFmt(tenureDays, 0) + '일 — 1년 미만으로 법정 퇴직금이 발생하지 않습니다.');
+    OC.setText('bWage3m', OC.won(wage3m));
+    OC.setText('bDays3m', OC.numFmt(days3m, 0) + '일 (' + threeBefore.getFullYear() + '.' + (threeBefore.getMonth() + 1) + '.' + threeBefore.getDate() + ' ~ ' + leave.getFullYear() + '.' + (leave.getMonth() + 1) + '.' + leave.getDate() + ')');
+    OC.setText('bAvgDaily', OC.won(avgDaily));
+    OC.setText('bTenure', OC.numFmt(tenureDays, 0) + '일');
+    OC.setText('bTenureYM', years + '년 ' + months + '개월');
+    OC.setText('bFormula', eligible ? OC.won(avgDaily) + ' × 30 × ' + OC.numFmt(tenureDays / 365, 2) : '—');
+    OC.setText('sEligible', eligible ? '아니오' : '예');
+    OC.setText('sMonths', monthly > 0 && eligible ? OC.numFmt(severance / monthly, 1) + '개월분' : '—');
+
+    OC.setText('insight', eligible
+      ? '1일 평균임금 ' + OC.won(avgDaily) + ' 기준으로 퇴직금은 약 ' + OC.won(severance) + '입니다. 월급 ' + OC.won(monthly) + '의 약 ' + OC.numFmt(severance / monthly, 1) + '개월분에 해당합니다.'
+      : '법정 퇴직금은 계속 근로기간 1년 이상부터 발생합니다. 현재 재직일수는 ' + OC.numFmt(tenureDays, 0) + '일입니다.');
+  }
+
+  OC.bind(['joinDate', 'leaveDate', 'monthlySalary', 'bonus3m'], update);
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-set]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var input = document.getElementById(btn.getAttribute('data-set'));
+      if (input) { input.value = btn.getAttribute('data-val'); input.dispatchEvent(new Event('input')); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
