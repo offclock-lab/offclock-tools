@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://offclock-lab.github.io/offclock-tools/sitemap.xml
