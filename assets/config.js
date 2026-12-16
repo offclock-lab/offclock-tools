@@ -8,7 +8,7 @@ window.OFFCLOCK_CONFIG = {
   updated: "2026-12-17",
   /* OFFCLOCK 공식 채널 (슬롯 외에 푸터·허브 페이지에서도 안내) */
   links: {
-    blog: "https://offclock-lab.blogspot.com/",
+    blog: "https://offclock-lab.blogspot.com/"
   },
   products: {
     "payroll-2027": {
