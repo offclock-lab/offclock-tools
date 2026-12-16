@@ -21,15 +21,28 @@ window.OFFCLOCK_CONFIG = {
     },
     "payroll-2027": {
       name: "2027 인건비 대응 급여 키트",
-      desc: "급여 계산기 + 엑셀 급여대장 + 급여명세서 + 15쪽 가이드(19,000원 예정). 판매 페이지 URL이 생기면 여기 한 줄만 채우면 이 버튼이 나타납니다.",
-      cta: "정식 키트 보기",
-      url: "" /* 크몽·스토어 판매 링크 입력 자리 */
+      desc: "웹 계산기 + 엑셀 급여대장(5시트) + 근로기준법 제48조② 기재사항 급여명세서 A4 + 15쪽 가이드 PDF. 19,000원(정가 29,000원, 얼리버드 2027-01-15까지). 세팅 대행 99,000원, 세팅+1월 검산 149,000원.",
+      cta: "크몽에서 구매하기 · 19,000원",
+      url: "https://kmong.com/gig/934007",
+      /* 크몽 심사 승인 전에는 gig 페이지가 404라서, status가 "pending"인 동안에는
+         pendingUrl(메일 안내)로 버튼을 걸고 안내 문구를 함께 보여 줍니다.
+         승인되면 아래 status 줄을 지우거나 "live"로 바꾸면 크몽 구매 버튼으로 바뀝니다. */
+      status: "pending",
+      pendingCta: "출시 안내 받기 (이메일)",
+      pendingUrl: "mailto:moneycho84@gmail.com?subject=%5B2027%20%EA%B8%89%EC%97%AC%20%ED%82%A4%ED%8A%B8%5D%20%EA%B5%AC%EB%A7%A4%C2%B7%EC%95%88%EB%82%B4%20%EC%9A%94%EC%B2%AD",
+      pendingNote: "크몽 서비스 심사 제출 완료(#934007) — 승인이 끝나면 이 버튼이 크몽 구매 페이지로 연결됩니다. 그전에 구매·견적 문의는 메일로 주세요.",
+      profileUrl: "https://kmong.com/@OFFCLOCKSTUDIO"
     },
     "ai-act-kit": {
       name: "AI기본법 대응 스타터 킷",
-      desc: "문서 8종 + 인벤토리·자기진단 엑셀 + 이미지 표시 스크립트 + 가이드 14쪽(39,000원 예정). 판매 페이지 URL이 생기면 여기 한 줄만 채우면 됩니다.",
-      cta: "정식 키트 보기",
-      url: "" /* 크몽·스토어 판매 링크 입력 자리 */
+      desc: "문서 8종(이용약관 고지 조항·화면 고지 문구·매장 게시·결과물 표시 가이드·내부 사용규정·고영향 AI 사전검토서·서약서·대장 작성 가이드) + 인벤토리·자기진단 엑셀 + 이미지 표시 스크립트 + 가이드 14쪽. 39,000원(정가 59,000원, 얼리버드 2027-01-22까지). 세팅 대행 199,000원, 세팅+임직원 교육 자료 299,000원.",
+      cta: "크몽에서 구매하기 · 39,000원",
+      url: "https://kmong.com/gig/934067",
+      status: "pending", /* 승인되면 이 줄을 지우면 됩니다(payroll-2027과 동일) */
+      pendingCta: "출시 안내 받기 (이메일)",
+      pendingUrl: "mailto:moneycho84@gmail.com?subject=%5BAI%EA%B8%B0%EB%B3%B8%EB%B2%95%20%ED%82%A4%ED%8A%B8%5D%20%EA%B5%AC%EB%A7%A4%C2%B7%EC%95%88%EB%82%B4%20%EC%9A%94%EC%B2%AD",
+      pendingNote: "크몽 서비스 심사 제출 완료(#934067) — 승인이 끝나면 이 버튼이 크몽 구매 페이지로 연결됩니다. 그전에 구매·견적 문의는 메일로 주세요.",
+      profileUrl: "https://kmong.com/@OFFCLOCKSTUDIO"
     },
     "tracker": {
       name: "OFFCLOCK Gumroad 스토어",
