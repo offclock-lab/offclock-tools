@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 귀속 연말정산 미리보기 계산기 — 예상 환급액 | OFFCLOCK Tools</title>
+<meta name="description" content="총급여·카드·연금저축·보험료·월세를 넣어 2026년 귀속 연말정산 예상 환급액을 계산하세요. 신용카드 25% 문턱, 자녀 수별 카드 한도, 표준세액공제 13만원 비교까지 2026년 기준으로 보여줍니다.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 귀속 연말정산 미리보기 계산기",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "url": "https://offclock-lab.github.io/offclock-tools/yearend-tax-2026.html",
+  "isPartOf": {
+    "@id": "https://offclock-lab.github.io/offclock-tools/#website"
+  },
+  "inLanguage": "ko-KR",
+  "description": "총급여와 카드·연금저축·보험료·월세를 넣어 2026년 귀속 연말정산 예상 환급액(또는 추가 납부액)을 계산합니다. 항목별 공제와 표준세액공제(13만원)를 모두 계산해 유리한 쪽을 고릅니다."
+}
+</script>
+<link rel="canonical" href="https://offclock-lab.github.io/offclock-tools/yearend-tax-2026.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:title" content="2026 귀속 연말정산 미리보기 계산기 | OFFCLOCK Tools">
+<meta property="og:description" content="12월 31일 전에 환급액을 바꿀 수 있습니다. 총급여 하나부터 넣어 내 예상 환급액과 남은 절세 한도를 확인하세요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OFFCLOCK Tools">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://offclock-lab.github.io/offclock-tools/yearend-tax-2026.html">
+<meta property="og:image" content="https://offclock-lab.github.io/offclock-tools/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OFFCLOCK Tools — 2026년 기준 직장인 돈·시간·업무 계산 도구">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 귀속 연말정산 미리보기 계산기 | OFFCLOCK Tools">
+<meta name="twitter:description" content="총급여·카드·연금저축·월세를 넣어 2026년 귀속 예상 환급액을 계산합니다. 표준세액공제 13만원 비교 포함.">
+<meta name="twitter:image" content="https://offclock-lab.github.io/offclock-tools/assets/og-cover.png">
+<link rel="alternate" type="text/plain" href="https://offclock-lab.github.io/offclock-tools/llms.txt" title="llms.txt">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://offclock-lab.github.io/offclock-tools/yearend-tax-2026.html#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://offclock-lab.github.io/offclock-tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "2026 귀속 연말정산 미리보기 계산기",
+      "item": "https://offclock-lab.github.io/offclock-tools/yearend-tax-2026.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://offclock-lab.github.io/offclock-tools/yearend-tax-2026.html#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2026년 귀속과 2027년 귀속은 뭐가 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2027년 1~2월에 회사가 정산하는 것이 2026년 귀속입니다. 자녀세액공제 9세 이상, 카드 기본한도 자녀 수별 300/350/400만원, 월세 맞벌이 각자 공제 같은 2026년 변경이 여기에 들어갑니다. 기본공제 소득요건 300만원·월세 1,400만원 같은 2027년 개정은 2028년 초 연말정산부터 적용됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "표준세액공제 13만원은 어떤 경우에 유리한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "보장성보험·의료비·교육비·기부금(특별세액공제), 건강·고용보험료(특별소득공제), 월세 세액공제를 하나도 신청하지 않을 때 13만원을 받습니다. 건강·고용보험료 공제액이 13만원보다 크면 항목별이 유리하므로 이 계산기는 두 방식을 모두 계산해 세금이 적은 쪽을 고릅니다. 자녀·연금계좌 세액공제, 신용카드 소득공제, 국민연금 공제는 표준세액공제와 중복 가능합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기납부세액을 모르면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "비워 두면 급여 간이세액 기준의 추정치(기본공제·4대보험료·근로소득세액공제만 반영)를 사용합니다. 더 정확히 하려면 1~12월 급여명세서의 소득세 합계에 지방소득세(10%)를 더해 넣으세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 계산기가 반영하지 않는 것은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "의료비·교육비·기부금 세액공제, 주택자금(장기주택저당 이자·전세자금), 중소기업 취업자 감면, 출산·입양 세액공제, 혼인세액공제, 중도 입퇴사·두 곳 이상 근무는 반영하지 않습니다. 세무 자문이 아니므로 최종 금액은 회사 연말정산과 홈택스 간소화 자료로 확인하세요."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="pill">OFFCLOCK</span><span class="sub">Tools</span></a>
+    <nav class="nav" aria-label="계산기 목록">
+      <a href="effective-hourly.html">실효시급</a>
+      <a href="takehome.html">연봉 실수령액</a>
+      <a href="severance.html">퇴직금</a>
+      <a href="side-hustle-profit.html">부업 수익</a>
+      <a href="ai-roi.html">AI 도입 ROI</a>
+      <a href="minimum-wage.html">최저임금</a>
+      <a href="payroll-2027.html">2027 인건비</a>
+      <a href="ai-act-kit.html">AI기본법 진단</a>
+      <a href="gov-grant-2027.html">지원사업 매칭</a>
+      <a href="cash-receipt-2027.html">현금영수증·고정비</a>
+      <a href="yearend-tax-2026.html" class="on" aria-current="page">연말정산</a>
+      <a href="freelance-22.html">프리랜서 2.2%</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero small">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="index.html">홈</a> / 2026 귀속 연말정산 미리보기</div>
+      <h1>환급액을 바꿀 수 있는 날은 <span class="lime">12월 31일</span>까지입니다</h1>
+      <p class="lead">“13월의 월급, 나는 왜 늘 제자리일까?” — 막막한 건 숫자를 한 번도 내 손으로 계산해 본 적 없어서입니다. 총급여 하나만 넣어도 지금 내 조건으로 예상 환급액이 보입니다. 카드·연금저축·월세를 바꿔 보며 12월에 무엇을 해야 하는지 바로 확인하세요. 2026년 귀속 기준, 입력값은 서버로 전송되지 않습니다.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="calc-grid">
+        <div class="card">
+          <h2>내 조건 입력 — 2026년 귀속</h2>
+
+          <div class="field">
+            <label for="gross">총급여 (비과세 제외, 세전 연봉) <span class="opt">원</span></label>
+            <div class="input-row has-unit">
+              <input id="gross" type="number" inputmode="numeric" min="0" step="100000" value="50000000">
+              <span class="unit">원</span>
+            </div>
+            <div class="chips">
+              <button class="chip" type="button" data-set="gross" data-val="30000000">3,000만</button>
+              <button class="chip" type="button" data-set="gross" data-val="40000000">4,000만</button>
+              <button class="chip" type="button" data-set="gross" data-val="50000000">5,000만</button>
+              <button class="chip" type="button" data-set="gross" data-val="70000000">7,000만</button>
+              <button class="chip" type="button" data-set="gross" data-val="100000000">1억</button>
+            </div>
+            <div class="hint">근로소득공제·카드 문턱(총급여 25%)·세액공제율이 모두 이 금액에서 나옵니다.</div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="deps">부양가족 수 (본인 포함) <span class="opt">명</span></label>
+              <div class="input-row has-unit">
+                <input id="deps" type="number" inputmode="numeric" min="1" max="10" step="1" value="1">
+                <span class="unit">명</span>
+              </div>
+              <div class="hint">1명당 기본공제 150만원 (소득금액 100만원 이하)</div>
+            </div>
+            <div class="field">
+              <label for="kids">자녀세액공제 대상 자녀 <span class="opt">명</span></label>
+              <div class="input-row has-unit">
+                <input id="kids" type="number" inputmode="numeric" min="0" max="6" step="1" value="0">
+                <span class="unit">명</span>
+              </div>
+              <div class="hint">2026년 귀속 9세 이상(2017년생은 13세 전까지 제외)</div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="cardCredit">신용카드 사용액 (연) <span class="opt">원</span></label>
+              <div class="input-row has-unit">
+                <input id="cardCredit" type="number" inputmode="numeric" min="0" step="100000" value="12000000">
+                <span class="unit">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cardDebit">체크카드·현금영수증 (연) <span class="opt">원</span></label>
+              <div class="input-row has-unit">
+                <input id="cardDebit" type="number" inputmode="numeric" min="0" step="100000" value="3000000">
+                <span class="unit">원</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="cardTransit">대중교통 사용액 (연) <span class="opt">원</span></label>
+              <div class="input-row has-unit">
+                <input id="cardTransit" type="number" inputmode="numeric" min="0" step="100000" value="600000">
+                <span class="unit">원</span>
+              </div>
+              <div class="hint">공제율 40% · 추가한도 적용 (신용·체크 사용액에 포함)</div>
+            </div>
+            <div class="field">
+              <label for="pension">연금저축·IRP 납입액 (연) <span class="opt">원</span></label>
+              <div class="input-row has-unit">
+                <input id="pension" type="number" inputmode="numeric" min="0" step="100000" value="3000000">
+                <span class="unit">원</span>
+              </div>
+              <div class="hint">합산 900만원 한도 · 15%(총급여 5,500만 이하)/12%</div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="insurance">보장성보험료 (연) <span class="opt">원</span></label>
+              <div class="input-row has-unit">
+                <input id="insurance" type="number" inputmode="numeric" min="0" step="10000" value="1000000">
+                <span class="unit">원</span>
+              </div>
+              <div class="hint">100만원 한도 × 12%</div>
+            </div>
+            <div class="field">
+              <label for="rent">월세 (연 지출) <span class="opt">원</span></label>
+              <div class="input-row has-unit">
+                <input id="rent" type="number" inputmode="numeric" min="0" step="100000" value="0">
+                <span class="unit">원</span>
+              </div>
+              <div class="hint">연 1,000만원 한도 · 17%(5,500만 이하)/15%</div>
+            </div>
+          </div>
+
+          <label class="check" for="noHome"><input id="noHome" type="checkbox" checked> 무주택 세대주 (총급여 8,000만원 이하 · 월세 공제 요건)</label>
+
+          <div class="field" style="margin-top:12px">
+            <label for="paid">기납부세액 (급여명세서 소득세 합계 × 1.1) <span class="opt">선택 · 비우면 추정</span></label>
+            <div class="input-row has-unit">
+              <input id="paid" type="number" inputmode="numeric" min="0" step="10000" placeholder="비우면 간이세액 기준 추정">
+              <span class="unit">원</span>
+            </div>
+            <div class="hint">비워 두면 기본공제·4대보험료·근로소득세액공제만 반영한 간이 추정치를 씁니다.</div>
+          </div>
+
+          <div class="note-box" style="margin-top:16px;font-size:13px">
+            <strong>이 계산기가 하는 것</strong>
+            <ul>
+              <li>근로소득공제 · 기본공제 · 국민연금 · 건강·고용보험료 · 신용카드 등 소득공제 · 근로소득세액공제 · 자녀세액공제 · 연금계좌 · 보장성보험 · 월세.</li>
+              <li><strong>항목별 공제</strong>와 <strong>표준세액공제(13만원)</strong>를 모두 계산해 세금이 적은 쪽을 자동으로 고릅니다.</li>
+              <li>의료비·교육비·기부금·출산·입양·혼인·주택자금·감면은 반영하지 않습니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="result-card" aria-live="polite">
+          <div class="result-label" id="resLabel">예상 환급액 (국세+지방세)</div>
+          <div class="result-main" id="resMain">—</div>
+          <div class="result-sub" id="resSub">—</div>
+
+          <div class="breakdown">
+            <div class="row"><span class="k">총급여</span><span class="v" id="bGross">—</span></div>
+            <div class="row"><span class="k">근로소득공제</span><span class="v" id="bEarnedDed">—</span></div>
+            <div class="row"><span class="k">과세표준</span><span class="v" id="bBase">—</span></div>
+            <div class="row"><span class="k">산출세액</span><span class="v" id="bTax">—</span></div>
+            <div class="row"><span class="k">근로소득세액공제</span><span class="v" id="bLabor">—</span></div>
+            <div class="row"><span class="k">자녀세액공제</span><span class="v" id="bKids">—</span></div>
+            <div class="row"><span class="k">연금계좌 세액공제</span><span class="v" id="bPension">—</span></div>
+            <div class="row"><span class="k">보장성보험 세액공제</span><span class="v" id="bIns">—</span></div>
+            <div class="row"><span class="k">월세 세액공제</span><span class="v" id="bRent">—</span></div>
+            <div class="row"><span class="k">적용 방식</span><span class="v" id="bMethod">—</span></div>
+            <div class="row"><span class="k">신용카드 등 소득공제</span><span class="v" id="bCard">—</span></div>
+            <div class="row"><span class="k">결정세액 (국세)</span><span class="v" id="bDet">—</span></div>
+            <div class="row"><span class="k">지방소득세 (10%)</span><span class="v" id="bLocal">—</span></div>
+            <div class="row"><span class="k">기납부세액</span><span class="v" id="bPaid">—</span></div>
+            <div class="row total"><span class="k">예상 환급 / 추가 납부</span><span class="v" id="bRefund">—</span></div>
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini"><div class="k">카드 문턱까지 남은 금액</div><div class="v" id="sThr">—</div></div>
+            <div class="mini"><div class="k">연금계좌 여유 한도</div><div class="v" id="sPension">—</div></div>
+            <div class="mini"><div class="k">세액공제 합계</div><div class="v" id="sCredit">—</div></div>
+            <div class="mini"><div class="k">실효세율 (결정세액 ÷ 총급여)</div><div class="v" id="sRate">—</div></div>
+          </div>
+
+          <div class="insight" id="insight">—</div>
+          <p class="disclaimer">2026년 귀속 소득세법·조세특례제한법(2026년 시행분)과 국세청 2026-12-16 보도자료 기준의 추정치입니다. 회사 연말정산·홈택스 간소화 자료와 다를 수 있으며 세무 자문이 아닙니다.</p>
+        </div>
+      </div>
+
+      <div class="section" style="padding-top:28px">
+        <div class="grid-2">
+          <div>
+            <h2 style="font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px">이 계산이 말해 주는 것</h2>
+            <div class="note-box">
+              <ul>
+                <li>총급여의 <strong>25%</strong>를 넘는 카드 사용액만 공제됩니다. 문턱이 모자라면 남은 지출은 공제율이 두 배인 <strong>체크카드·현금영수증(30%)</strong>으로 넣어 보세요.</li>
+                <li>연금저축·IRP는 12월 31일까지 <strong>실제로 입금</strong>돼야 2026년 귀속입니다. 여유 한도가 얼마나 남았는지 위에서 바로 보입니다.</li>
+                <li>프리랜서·N잡러라면 2027년 1월 1일 지급분부터 원천징수가 3.3% → 2.2%로 바뀝니다 → <a href="freelance-22.html" style="color:var(--lime)">프리랜서 2.2% 계산기</a></li>
+                <li>더 정확한 총 급여별 실수령액은 <a href="takehome.html" style="color:var(--lime)">연봉 실수령액 계산기</a>에서 확인하세요.</li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <h2 style="font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px">자주 묻는 질문</h2>
+            <details class="faq"><summary>2026년 귀속과 2027년 귀속은 뭐가 다른가요?</summary>
+              <p>2027년 1~2월에 회사가 정산하는 것이 2026년 귀속입니다. 자녀세액공제 9세 이상, 카드 기본한도 자녀 수별 300/350/400만원, 월세 맞벌이 각자 공제 같은 2026년 변경이 여기에 들어갑니다. 기본공제 소득요건 300만원·월세 1,400만원 같은 2027년 개정은 2028년 초 연말정산부터 적용됩니다.</p></details>
+            <details class="faq"><summary>표준세액공제 13만원은 어떤 경우에 유리한가요?</summary>
+              <p>보장성보험·의료비·교육비·기부금(특별세액공제), 건강·고용보험료(특별소득공제), 월세 세액공제를 하나도 신청하지 않을 때 13만원을 받습니다. 건강·고용보험료 공제액이 13만원보다 크면 항목별이 유리하므로 이 계산기는 두 방식을 모두 계산해 세금이 적은 쪽을 고릅니다. 자녀·연금계좌 세액공제, 신용카드 소득공제, 국민연금 공제는 표준세액공제와 중복 가능합니다.</p></details>
+            <details class="faq"><summary>기납부세액을 모르면 어떻게 하나요?</summary>
+              <p>비워 두면 급여 간이세액 기준의 추정치(기본공제·4대보험료·근로소득세액공제만 반영)를 사용합니다. 더 정확히 하려면 1~12월 급여명세서의 소득세 합계에 지방소득세(10%)를 더해 넣으세요.</p></details>
+            <details class="faq"><summary>이 계산기가 반영하지 않는 것은 무엇인가요?</summary>
+              <p>의료비·교육비·기부금 세액공제, 주택자금(장기주택저당 이자·전세자금), 중소기업 취업자 감면, 출산·입양 세액공제, 혼인세액공제, 중도 입퇴사·두 곳 이상 근무는 반영하지 않습니다. 세무 자문이 아니므로 최종 금액은 회사 연말정산과 홈택스 간소화 자료로 확인하세요.</p></details>
+          </div>
+        </div>
+        <div class="note-box" style="margin-top:18px">
+          <strong>검증 증거 — 이 계산기의 숫자</strong>
+          <ul>
+            <li>화면 계산(JavaScript)과 독립 Python 모델을 따로 만들어 <strong>7개 시나리오</strong>에서 과세표준·신용카드 공제·결정세액·지방소득세·환급액을 원 단위까지 대조했습니다.</li>
+            <li>기준: 국세청 2026-12-16 보도자료 · 소득세법·조세특례제한법 2026년 시행분. 출처와 한계는 위 FAQ와 <a href="about.html" style="color:var(--lime)">소개</a>에 적었습니다.</li>
+            <li>후기·별점은 지어내지 않습니다. 이 도구는 실제 방문자 후기가 아직 없으며, 구조화 데이터에도 리뷰·평점을 넣지 않았습니다.</li>
+          </ul>
+        </div>
+        <div data-slot="tax-kit-2026" data-kind="product" style="max-width:520px"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="row">
+      <div>© 2026 OFFCLOCK Tools · 오프클락</div>
+      <div class="links">
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보 처리방침</a>
+        <a href="disclosure.html">제휴·광고 고지</a>
+        <a href="https://offclock-lab.blogspot.com/" target="_blank" rel="noopener">블로그</a>
+        <a href="https://moneycho.gumroad.com/" target="_blank" rel="noopener">Gumroad</a>
+        <a href="mailto:moneycho84@gmail.com">moneycho84@gmail.com</a>
+      </div>
+    </div>
+    <p>이 사이트의 계산 결과는 참고용 정보이며 법률·세무·노무 자문이 아닙니다. 2026년 공식 고시·시행분 기준으로 작성했으나, 실제 금액은 개인별 공제·근무 조건에 따라 달라질 수 있습니다.</p>
+  </div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/calc.js"></script>
+<script src="assets/slots.js"></script>
+<script>
+(function () {
+  'use strict';
+  var F = Math.floor;
+  function laborLimitOf(g) {
+    if (g <= 33000000) return 740000;
+    if (g <= 70000000) return Math.max(660000, 740000 - (g - 33000000) * 0.008);
+    if (g <= 120000000) return Math.max(500000, 660000 - (g - 70000000) * 0.5);
+    return Math.max(200000, 500000 - (g - 120000000) * 0.5);
+  }
+  function kidsCredit(n) {
+    if (n <= 0) return 0;
+    if (n === 1) return 250000;
+    if (n === 2) return 550000;
+    return 550000 + (n - 2) * 400000;
+  }
+  function calc(opts) {
+    var gross = Math.max(0, opts.gross);
+    var deps = Math.max(1, Math.round(opts.deps));
+    var kids = Math.max(0, Math.round(opts.kids));
+    var credit = Math.max(0, opts.credit);
+    var debit = Math.max(0, opts.debit);
+    var transit = Math.max(0, opts.transit);
+    var pension = Math.max(0, opts.pension);
+    var ins = Math.max(0, opts.insurance);
+    var rent = Math.max(0, opts.rent);
+    var noHome = !!opts.noHome;
+
+    var earnedDed = gross > 0 ? F(OC.earnedIncomeDeduction(gross)) : 0;
+    var earnedIncome = Math.max(0, gross - earnedDed);
+    var th = OC.takeHome({ grossAnnual: gross, nontaxableMonthly: 0, dependents: deps });
+    var nps = th.npsM * 12;
+    var healthEmp = th.insuranceAnnual - nps;
+
+    // 신용카드 등 소득공제: 문턱은 낮은 공제율(신용→체크→대중교통) 순서로 채움
+    var threshold = gross * 0.25;
+    var r = threshold;
+    var cIn = Math.min(credit, r); r -= cIn; var cBase = credit - cIn;
+    var dIn = Math.min(debit, r); r -= dIn; var dBase = debit - dIn;
+    var tIn = Math.min(transit, r); r -= tIn; var tBase = transit - tIn;
+    var cDed = cBase * 0.15, dDed = dBase * 0.30, tDed = tBase * 0.40;
+    var basicCap = gross <= 70000000
+      ? 3000000 + (kids >= 2 ? 1000000 : (kids === 1 ? 500000 : 0))
+      : 2500000 + (kids >= 2 ? 500000 : (kids === 1 ? 250000 : 0));
+    var addCap = gross <= 70000000 ? 3000000 : 2000000;
+    var addUsed = Math.min(tDed, addCap);
+    var restDed = Math.max(0, cDed + dDed + tDed - addUsed);
+    var basicUsed = Math.min(restDed, basicCap);
+    var cardDed = F(addUsed + basicUsed);
+
+    var basic = 1500000 * deps;
+    var pensionCap = Math.min(pension, 9000000);
+    var pensionRate = gross <= 55000000 ? 0.15 : 0.12;
+    var pensionCredit = F(pensionCap * pensionRate);
+    var insCredit = F(Math.min(ins, 1000000) * 0.12);
+    var rentCredit = (noHome && gross <= 80000000) ? F(Math.min(rent, 10000000) * (gross <= 55000000 ? 0.17 : 0.15)) : 0;
+    var kCredit = kidsCredit(kids);
+    var laborLimit = laborLimitOf(gross);
+
+    function labor(lab) {
+      var raw = lab <= 1300000 ? F(lab * 0.55) : F(715000 + (lab - 1300000) * 0.30);
+      return Math.min(raw, laborLimit);
+    }
+    // A: 항목별 공제
+    var baseA = Math.max(0, earnedIncome - basic - nps - healthEmp - cardDed);
+    var taxA = F(OC.progressiveTax(baseA));
+    var labA = labor(taxA);
+    var creditsA = labA + kCredit + pensionCredit + insCredit + rentCredit;
+    var detA = Math.max(0, taxA - creditsA);
+    // B: 표준세액공제 13만원 (건강·고용보험료·보장성·월세 포기, 자녀·연금·카드는 가능)
+    var baseB = Math.max(0, earnedIncome - basic - nps - cardDed);
+    var taxB = F(OC.progressiveTax(baseB));
+    var labB = labor(taxB);
+    var creditsB = labB + kCredit + pensionCredit + 130000;
+    var detB = Math.max(0, taxB - creditsB);
+
+    var useB = detB < detA;
+    var det = useB ? detB : detA;
+    var local = F(det * 0.1);
+    var total = det + local;
+    var paidEst = th.annualTax;
+    var paid = opts.paid > 0 ? opts.paid : paidEst;
+    var refund = paid - total;
+    return {
+      earnedDed: earnedDed, earnedIncome: earnedIncome, nps: nps, healthEmp: healthEmp,
+      cardDed: cardDed, base: useB ? baseB : baseA, tax: useB ? taxB : taxA,
+      labor: useB ? labB : labA, kids: kCredit, pension: pensionCredit, ins: useB ? 0 : insCredit,
+      rent: useB ? 0 : rentCredit, method: useB ? '표준세액공제(13만원)' : '항목별 공제',
+      credits: useB ? creditsB : creditsA, det: det, local: local, total: total,
+      paid: paid, paidEst: paidEst, refund: refund,
+      thresholdLeft: Math.max(0, threshold - credit - debit - transit),
+      pensionRoom: Math.max(0, 9000000 - pension),
+      effectiveRate: gross > 0 ? det / gross * 100 : 0
+    };
+  }
+  window.OC_yearend2026 = calc;
+
+  function update() {
+    var opts = {
+      gross: Math.max(0, OC.num('gross', 0)),
+      deps: Math.max(1, OC.num('deps', 1)),
+      kids: Math.max(0, OC.num('kids', 0)),
+      credit: Math.max(0, OC.num('cardCredit', 0)),
+      debit: Math.max(0, OC.num('cardDebit', 0)),
+      transit: Math.max(0, OC.num('cardTransit', 0)),
+      pension: Math.max(0, OC.num('pension', 0)),
+      insurance: Math.max(0, OC.num('insurance', 0)),
+      rent: Math.max(0, OC.num('rent', 0)),
+      noHome: document.getElementById('noHome').checked,
+      paid: Math.max(0, OC.num('paid', 0))
+    };
+    var x = calc(opts);
+    var refund = x.refund;
+    OC.setText('resLabel', refund >= 0 ? '예상 환급액 (국세+지방세)' : '예상 추가 납부액 (국세+지방세)');
+    OC.setText('resMain', (refund > 0 ? '' : refund < 0 ? '−' : '') + OC.won(Math.abs(refund)));
+    OC.setText('resSub', '결정세액(국세+지방) ' + OC.won(x.total) + ' · 기납부 ' + OC.won(x.paid) + (opts.paid > 0 ? '' : ' (추정)'));
+    OC.setText('bGross', OC.won(opts.gross));
+    OC.setText('bEarnedDed', '−' + OC.won(x.earnedDed));
+    OC.setText('bBase', OC.won(x.base));
+    OC.setText('bTax', OC.won(x.tax));
+    function minus(v) { return v > 0 ? '−' + OC.won(v) : '0원'; }
+    OC.setText('bLabor', minus(x.labor));
+    OC.setText('bKids', minus(x.kids));
+    OC.setText('bPension', minus(x.pension));
+    OC.setText('bIns', minus(x.ins));
+    OC.setText('bRent', minus(x.rent));
+    OC.setText('bMethod', x.method);
+    OC.setText('bCard', minus(x.cardDed));
+    OC.setText('bDet', OC.won(x.det));
+    OC.setText('bLocal', OC.won(x.local));
+    OC.setText('bPaid', OC.won(x.paid) + (opts.paid > 0 ? '' : ' (추정)'));
+    OC.setText('bRefund', (refund >= 0 ? '환급 ' : '추가납부 ') + OC.won(Math.abs(refund)));
+    OC.setText('sThr', opts.gross > 0 ? OC.won(x.thresholdLeft) : '—');
+    OC.setText('sPension', OC.won(x.pensionRoom));
+    OC.setText('sCredit', OC.won(x.credits));
+    OC.setText('sRate', opts.gross > 0 ? OC.pct(x.effectiveRate, 2) : '—');
+
+    var msg;
+    if (opts.gross <= 0) {
+      msg = '총급여를 입력하면 예상 환급액이 계산됩니다.';
+    } else {
+      msg = x.method + '가 유리합니다 — 예상 환급액은 ' + OC.won(refund) + '입니다.';
+      if (x.thresholdLeft > 0) msg += ' 카드 공제 문턱(총급여 25%)까지 ' + OC.won(x.thresholdLeft) + ' 남았습니다 — 그 금액은 체크카드·현금영수증(30%)으로 채우면 공제가 늘어납니다.';
+      else if (x.cardDed > 0) msg += ' 카드 문턱은 이미 넘었습니다. 남은 지출은 공제율이 높은 체크카드·대중교통으로 넣으세요.';
+      if (x.pensionRoom > 0) msg += ' 연금계좌 한도는 ' + OC.won(x.pensionRoom) + ' 남아 있습니다(12/31까지 입금).';
+    }
+    OC.setText('insight', msg);
+  }
+  OC.bind(['gross', 'deps', 'kids', 'cardCredit', 'cardDebit', 'cardTransit', 'pension', 'insurance', 'rent', 'noHome', 'paid'], update);
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-set]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var input = document.getElementById(btn.getAttribute('data-set'));
+      if (input) { input.value = btn.getAttribute('data-val'); input.dispatchEvent(new Event('input')); }
+    });
+  });
+  update();
+})();
+</script>
+</body>
+</html>
