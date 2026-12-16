@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 최저임금 월급 계산기 (시간급 10,320원) | OFFCLOCK Tools</title>
+<meta name="description" content="2026년 최저임금 시간급 10,320원 기준. 주 근무시간별 월급·연봉·주휴수당을 계산하세요. 주 40시간 월 환산액 2,156,880원.">
+<meta property="og:title" content="2026 최저임금 월급 계산기 | OFFCLOCK Tools">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"2026 최저임금 월급 계산기","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="pill">OFFCLOCK</span><span class="sub">Tools</span></a>
+    <nav class="nav" aria-label="계산기 목록">
+      <a href="effective-hourly.html">실효시급</a>
+      <a href="takehome.html">연봉 실수령액</a>
+      <a href="severance.html">퇴직금</a>
+      <a href="side-hustle-profit.html">부업 수익</a>
+      <a href="ai-roi.html">AI 도입 ROI</a>
+      <a href="minimum-wage.html">최저임금</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero small">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="index.html">홈</a> / 최저임금</div>
+      <h1>2026 <span class="lime">최저임금</span> 월급 계산기</h1>
+      <p class="lead">2026년 적용 최저임금은 <strong>시간급 10,320원</strong>(월 환산 2,156,880원, 주 40시간·209시간 기준). 주 근무시간을 바꿔 월급·연봉을 확인하세요.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="calc-grid">
+        <div class="card">
+          <h2>근무 조건 입력</h2>
+          <div class="field">
+            <label for="hourlyWage">시급 <span class="opt">원/시간</span></label>
+            <div class="input-row has-unit">
+              <input id="hourlyWage" type="number" inputmode="numeric" min="0" step="10" value="10320">
+              <span class="unit">원</span>
+            </div>
+            <div class="chips">
+              <button class="chip" type="button" data-set="hourlyWage" data-val="10320">2026 최저 10,320원</button>
+              <button class="chip" type="button" data-set="hourlyWage" data-val="12000">12,000원</button>
+              <button class="chip" type="button" data-set="hourlyWage" data-val="15000">15,000원</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="weeklyHours">주 소정근로시간 <span class="opt">시간/주</span></label>
+            <div class="input-row has-unit">
+              <input id="weeklyHours" type="number" inputmode="numeric" min="1" max="68" step="1" value="40">
+              <span class="unit">시간</span>
+            </div>
+            <div class="chips">
+              <button class="chip" type="button" data-set="weeklyHours" data-val="40">주 40시간</button>
+              <button class="chip" type="button" data-set="weeklyHours" data-val="35">35시간</button>
+              <button class="chip" type="button" data-set="weeklyHours" data-val="30">30시간</button>
+              <button class="chip" type="button" data-set="weeklyHours" data-val="25">25시간</button>
+              <button class="chip" type="button" data-set="weeklyHours" data-val="20">20시간</button>
+              <button class="chip" type="button" data-set="weeklyHours" data-val="15">15시간</button>
+            </div>
+            <div class="hint">주 5일 근무 가정. 주 15시간 이상이면 주휴수당(주 소정시간 ÷ 5, 최대 8시간)이 붙습니다.</div>
+          </div>
+
+          <div class="note-box" style="margin-top:16px;font-size:13px">
+            <strong>기준</strong>
+            <ul>
+              <li>2026년 최저임금: 시간급 10,320원 (2025년 10,030원 대비 +2.9%)</li>
+              <li>월 환산: 주 40시간 · 월 209시간(주휴 8시간 포함) 기준 2,156,880원</li>
+              <li>출처: 고용노동부 고시 제2025-47호(2025-08-05)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="result-card" aria-live="polite">
+          <div class="result-label">월급 (세전, 주휴수당 포함)</div>
+          <div class="result-main" id="monthlyPay">—</div>
+          <div class="result-sub" id="monthlySub">—</div>
+
+          <div class="breakdown">
+            <div class="row"><span class="k">주 소정근로</span><span class="v" id="bWeek">—</span></div>
+            <div class="row"><span class="k">주휴시간</span><span class="v" id="bHoliday">—</span></div>
+            <div class="row"><span class="k">월 환산 근로시간</span><span class="v" id="bHours">—</span></div>
+            <div class="row"><span class="k">시급</span><span class="v" id="bWage">—</span></div>
+            <div class="row"><span class="k">2026 최저임금 대비</span><span class="v" id="bVsMin">—</span></div>
+            <div class="row total"><span class="k">연봉 (세전)</span><span class="v" id="bAnnual">—</span></div>
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini"><div class="k">월 주휴수당 (포함분)</div><div class="v" id="sHolidayPay">—</div></div>
+            <div class="mini"><div class="k">일급 (8시간)</div><div class="v" id="sDaily">—</div></div>
+            <div class="mini"><div class="k">2025년 대비</div><div class="v" id="sRate">—</div></div>
+            <div class="mini"><div class="k">실수령액이 궁금하면</div><div class="v" style="font-size:14px"><a href="takehome.html" style="color:var(--lime)">실수령액 계산 →</a></div></div>
+          </div>
+
+          <div class="insight" id="insight">—</div>
+          <p class="disclaimer">최저임금은 임금의 최저 기준이며, 수습(3개월 이내)·감시단속적 근로 등 일부 예외가 있습니다. 주휴수당은 근로기준법상 요건(주 15시간 이상·개근)을 충족해야 합니다. 실제 급여는 근로계약·소정근로시간에 따라 달라집니다.</p>
+        </div>
+      </div>
+
+      <div class="section" style="padding-top:28px">
+        <div class="grid-2">
+          <div>
+            <h2 style="font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px">2026 최저임금 한눈에</h2>
+            <table class="data-table">
+              <thead><tr><th>구분</th><th>금액</th><th>비고</th></tr></thead>
+              <tbody>
+                <tr><td>시간급</td><td class="num">10,320원</td><td>전 업종 동일</td></tr>
+                <tr><td>월 환산액</td><td class="num">2,156,880원</td><td>주 40시간·209시간 기준</td></tr>
+                <tr><td>일급 (8시간)</td><td class="num">82,560원</td><td>주휴수당 별도</td></tr>
+                <tr><td>전년 대비</td><td class="num">+2.9% (+290원)</td><td>2025년 10,030원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h2 style="font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px">자주 묻는 질문</h2>
+            <details class="faq"><summary>주휴수당은 어떻게 계산되나요?</summary>
+              <p>주 15시간 이상 근무하고 개근하면 주휴수당이 발생합니다. 주 5일 근무 기준으로 1일 소정근로시간(주 소정 ÷ 5, 최대 8시간)이 유급으로 인정됩니다.</p></details>
+            <details class="faq"><summary>주 15시간 미만이면?</summary>
+              <p>주휴수당은 적용되지 않습니다. 이 계산기에 15시간 미만을 넣으면 주휴시간 0으로 계산됩니다.</p></details>
+            <details class="faq"><summary>최저임금 미달이면 어떻게 하나요?</summary>
+              <p>사업주는 최저임금 이상을 지급할 의무가 있습니다. 미지급 시 노동청 진정 등을 통해 구제받을 수 있습니다. 이 계산기는 참고용입니다.</p></details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="row">
+      <div>© 2026 OFFCLOCK Tools · 오프클락</div>
+      <div class="links">
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보 처리방침</a>
+        <a href="disclosure.html">제휴·광고 고지</a>
+        <a href="https://offclock-lab.blogspot.com/" target="_blank" rel="noopener">블로그</a>
+        <a href="https://moneycho.gumroad.com/" target="_blank" rel="noopener">Gumroad</a>
+        <a href="mailto:moneycho84@gmail.com">moneycho84@gmail.com</a>
+      </div>
+    </div>
+    <p>이 사이트의 계산 결과는 참고용 정보이며 법률·세무·노무 자문이 아닙니다. 2026년 공식 고시 기준으로 작성했으나, 실제 금액은 개인별 공제·근무 조건에 따라 달라질 수 있습니다.</p>
+  </div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/calc.js"></script>
+<script src="assets/slots.js"></script>
+<script>
+(function () {
+  function update() {
+    var wage = Math.max(0, OC.num('hourlyWage', 0));
+    var weekly = Math.max(0, OC.num('weeklyHours', 0));
+    var holiday = weekly >= 15 ? Math.min(weekly / 5, 8) : 0;
+    var monthlyHours = Math.round((weekly + holiday) * 4.345);
+    var monthlyPay = wage * monthlyHours;
+    var annual = monthlyPay * 12;
+
+    OC.setText('monthlyPay', OC.won(monthlyPay));
+    OC.setText('monthlySub', '월 ' + monthlyHours + '시간 기준 · 연봉 ' + OC.won(annual));
+    OC.setText('bWeek', OC.numFmt(weekly, 1) + '시간/주');
+    OC.setText('bHoliday', OC.numFmt(holiday, 1) + '시간/주');
+    OC.setText('bHours', monthlyHours + '시간/월');
+    OC.setText('bWage', OC.won(wage) + '/시간');
+    OC.setText('bVsMin', OC.pct(wage > 0 ? wage / OC.RATES.minimumWage * 100 : 0, 1));
+    OC.setText('bAnnual', OC.won(annual));
+    OC.setText('sHolidayPay', OC.won(wage * Math.round(holiday * 4.345)));
+    OC.setText('sDaily', OC.won(wage * 8));
+    OC.setText('sRate', '+2.9% (2025년 10,030원)');
+
+    var msg;
+    if (wage <= 0 || weekly <= 0) {
+      msg = '시급과 주 근무시간을 입력하면 월급이 계산됩니다.';
+    } else if (weekly >= 40 && Math.abs(wage - OC.RATES.minimumWage) < 0.5) {
+      msg = '2026년 최저임금 그대로 주 40시간 일하면 월 ' + OC.won(monthlyPay) + '(세전), 연봉 ' + OC.won(annual) + '입니다.';
+    } else {
+      msg = '주 ' + OC.numFmt(weekly, 1) + '시간 기준 월 ' + monthlyHours + '시간으로 계산하면 월급은 ' + OC.won(monthlyPay) +
+        ', 연봉은 ' + OC.won(annual) + '입니다. 시급은 2026년 최저임금의 ' + OC.pct(wage / OC.RATES.minimumWage * 100, 1) + ' 수준입니다.';
+    }
+    OC.setText('insight', msg);
+  }
+  OC.bind(['hourlyWage', 'weeklyHours'], update);
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-set]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var input = document.getElementById(btn.getAttribute('data-set'));
+      if (input) { input.value = btn.getAttribute('data-val'); input.dispatchEvent(new Event('input')); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
