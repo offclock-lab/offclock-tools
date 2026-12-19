@@ -52,6 +52,11 @@ h1 .lime{color:var(--lime)}
 .lead{color:var(--muted);font-size:17px;margin-top:14px;max-width:720px}
 .hero.small{padding:40px 0 12px}
 .hero.small h1{font-size:clamp(26px,4vw,36px)}
+/* SNS 칩 (2026-12-19) */
+.hero-social{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero-social a{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 13px;background:rgba(255,255,255,.02);transition:color .15s,border-color .15s}
+.hero-social a:hover{color:var(--lime);border-color:rgba(200,255,0,.45)}
+.hero-social .dot{width:6px;height:6px;border-radius:50%;background:var(--lime);display:inline-block;flex:none}
 .breadcrumb{font-size:13px;color:var(--dim);margin-bottom:10px}
 .breadcrumb a:hover{color:var(--lime)}
 
