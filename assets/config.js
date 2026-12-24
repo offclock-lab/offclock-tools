@@ -11,7 +11,7 @@ window.OFFCLOCK_CONFIG = {
     blog: "https://offclock-lab.blogspot.com/"
   },
   products: {
-    /* 2026-12-24 크몽 판매 승인 4건 — status 없음 = 판매중(크몽 gig 페이지로 직연결) */
+    /* 2026-12-24 크몽 판매 승인 6건 — status 없음 = 판매중(크몽 gig 페이지로 직연결) */
     "payroll-2027": {
       name: "2027 인건비 대응 급여 키트",
       desc: "웹 계산기 + 엑셀 급여대장(5시트) + 근로기준법 제48조② 기재사항 급여명세서 A4 + 15쪽 가이드 PDF. 19,000원(정가 29,000원, 얼리버드 34% 2027-01-15까지). 세팅 대행 99,000원, 세팅+1월 검산 149,000원.",
@@ -56,10 +56,6 @@ window.OFFCLOCK_CONFIG = {
       desc: "고정비·구독비 점검기(142개 업종·가산세 계산) + 엑셀 5시트(수식 512개) + 가이드 PDF 10쪽 + 제도 팩트체크 16항목 + 검증 리포트. 12,000원(정가 19,000원, 얼리버드 37% 할인, 2027-01-31까지). 고정비 감사 대행 99,000원, 감사+현금영수증 세팅 149,000원.",
       cta: "크몽에서 구매하기 · 12,000원",
       url: "https://kmong.com/gig/941348",
-      status: "pending",
-      pendingCta: "출시 안내 받기 (이메일)",
-      pendingUrl: "mailto:moneycho84@gmail.com?subject=%5B2027%20%ED%98%84%EA%B8%88%EC%98%81%EC%88%98%EC%A6%9D%C2%B7%EA%B3%A0%EC%A0%95%EB%B9%84%20%ED%82%A4%ED%8A%B8%5D%20%EA%B5%AC%EB%A7%A4%C2%B7%EC%95%88%EB%82%B4%20%EC%9A%94%EC%B2%AD",
-      pendingNote: "크몽 서비스 심사 제출 완료(#941348) · 영업일 7일 이내 심사 결과 안내",
       profileUrl: "https://kmong.com/@OFFCLOCKSTUDIO"
     },
     "tax-kit-2026": {
@@ -67,10 +63,6 @@ window.OFFCLOCK_CONFIG = {
       desc: "연말정산·프리랜서 시뮬레이터(HTML) + 엑셀 7시트(수식 165개 검증) + 가이드 PDF 14쪽 + 팩트체크. 12,000원(정가 19,000원, 얼리버드 37% 할인, 2027-01-31까지). 세팅 대행 39,000원, 세팅+5월 신고 점검표 49,000원.",
       cta: "크몽에서 구매하기 · 12,000원",
       url: "https://kmong.com/gig/941397",
-      status: "pending",
-      pendingCta: "출시 안내 받기 (이메일)",
-      pendingUrl: "mailto:moneycho84@gmail.com?subject=%5B2026%20%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0%20%ED%82%A4%ED%8A%B8%5D%20%EA%B5%AC%EB%A7%A4%C2%B7%EC%95%88%EB%82%B4%20%EC%9A%94%EC%B2%AD",
-      pendingNote: "크몽 서비스 심사 제출 완료(#941397) — 승인이 끝나면 이 버튼이 크몽 구매 페이지로 연결됩니다. 그전에 구매·문의는 메일로 주세요.",
       profileUrl: "https://kmong.com/@OFFCLOCKSTUDIO"
     }
   },
