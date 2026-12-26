@@ -31,8 +31,8 @@ python3 -m http.server 8000
 
 - **라이브 URL: https://offclock-lab.github.io/offclock-tools/** (GitHub Pages, `offclock-lab/offclock-tools`, main / root, HTTPS)
 - 이 폴더가 원본이며, 배포용 사본은 `../_deploy/offclock-tools-repo/` → GitHub Contents API로 커밋 (`../_deploy/DEPLOYMENT.md`).
-- 반영한 실제 링크: `assets/config.js` — `prompt-pack` 슬롯 → 무료 샘플 PDF(Drive), `tracker` 슬롯 → Gumroad 스토어(`https://moneycho.gumroad.com/`). 제휴 슬롯은 승인 전까지 빈 URL(자동 숨김).
-- 허브 `index.html`에 "OFFCLOCK 채널" 카드 3개(Blogger·무료 샘플 PDF·Gumroad 스토어), 전 페이지 푸터에 블로그·Gumroad 링크.
+- 반영한 실제 링크: `assets/config.js` — 유료 키트 슬롯은 크몽 상품 페이지로 연결하고, 문의·채널은 https://litt.ly/offclock 로 안내합니다. 제휴 슬롯은 승인 전까지 빈 URL(자동 숨김).
+- 허브 `index.html`의 "OFFCLOCK 채널" 카드와 전 페이지 푸터에 블로그·SNS·문의·채널 링크를 둡니다.
 - `sitemap.xml`·`robots.txt`는 `https://offclock-lab.github.io/offclock-tools/` 기준으로 생성됨.
 - **2026-12-17 추가**: `payroll-2027.html`(2027 인건비·최저임금 계산기), `ai-act-kit.html`(AI기본법 자가진단) 배포. 허브 카드 8종·전 페이지 nav·sitemap(12 URL)·llms.txt 반영. 검증 스크립트 `_build/test_new_tools.py`(로컬)·`_build/test_live_new.py`(라이브).
 - **2026-12-17 추가 2**: `gov-grant-2027.html`(2027 지원사업 39선 자격 매칭), `cash-receipt-2027.html`(2027 현금영수증 144업종·고정비 진단) 배포. 허브 카드 10종·전 페이지 nav(10항목)·sitemap(14 URL)·llms.txt 반영. `assets/config.js`에 `gov-grant-2027`(#934423)·`cost-diet-kit`(07-b2b-cost-diet-kit, 2026-12-18 01:10 크몽 심사 제출 예정) 슬롯을 `status:"pending"`으로 추가. 빌드: `_build/build_gov_grant.py`·`_build/build_cash_receipt.py`(05·07 상품 데이터에서 생성). 검증: `_build/test_gov_grant.py`(20 시나리오 1,570검사)·`_build/verify_cash_receipt.py`(55/55)·`_build/test_new_pages_local.py`·`_build/test_live_pages.py`.
@@ -44,7 +44,7 @@ python3 -m http.server 8000
 3. 도메인(선택): Cloudflare Registrar `.com` 약 $11.17/년(약 1.6만 원) → Custom domain 연결.
 4. 배포 주소가 정해지면 `python3 _build/make_sitemap.py https://내주소` → `sitemap.xml` 생성 → Search Console·네이버 서치어드바이저에 제출, `robots.txt`의 Sitemap 줄도 채우기.
 
-> 배포는 **공개 게시물**이므로 조님(메인) 승인 후 진행합니다. 계정 로그인은 제가 대신 할 수 없습니다.
+> 배포는 **공개 게시물**이므로 운영자 승인 후 진행합니다. 계정 로그인은 제가 대신 할 수 없습니다.
 
 ## 수익화 슬롯 설정
 
@@ -52,19 +52,19 @@ python3 -m http.server 8000
 
 ```js
 products: {
-  "prompt-pack": { url: "https://..." },
-  "tracker":     { url: "https://..." }
+  "payroll-2027": { url: "https://..." },
+  "ai-act-kit":   { url: "https://..." }
 },
 affiliates: {
-  "systeme": { url: "https://..." },
+  "kmong": { url: "https://..." },
   ...
 }
 ```
 
-- 페이지에는 `<div data-slot="tracker" data-kind="product"></div>` 형태로 자리만 잡혀 있음 (`assets/slots.js`가 렌더).
+- 페이지에는 `<div data-slot="payroll-2027" data-kind="product"></div>` 형태로 자리만 잡혀 있음 (`assets/slots.js`가 렌더).
 - 제휴 링크를 넣으면 링크 옆에 자동으로 `제휴 링크 · …수수료를 받습니다` 문구가 붙습니다. **`disclosure.html`의 고지문은 지우지 마세요**(공정위 추천·보증 심사지침).
-- 우선순위: ① OFFCLOCK 상품(트래커·프롬프트팩) ② systeme.io(60% 리커링, 30일 홀드·매월 10일·$30) ③ 국내 애드픽(다음 주 목요일 지급·5만 포인트·3.3% 원천징수) ④ ClickBank(주간 정산, 5건·14일·2결제수단 조건).
-- **정산 현실**: 대부분 30일 내 현금은 어렵고, 30일 목표는 `클릭 100 · 제휴 가입 5 · 이메일 문의 3`입니다. 자세한 비교는 `../research/new-business-ideas.md`.
+- 우선순위: ① OFFCLOCK 유료 키트(크몽) ② 국내 애드픽(다음 주 목요일 지급·5만 포인트·3.3% 원천징수) ③ 인프런 마케팅 파트너스.
+- **정산 현실**: 대부분 30일 내 현금은 어렵고, 30일 목표는 `클릭 100 · 제휴 가입 5 · 문의 3`입니다. 자세한 비교는 `../research/new-business-ideas.md`.
 
 ## 검증
 
