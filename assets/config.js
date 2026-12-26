@@ -5,7 +5,7 @@
  * ⚠ 제휴 링크를 넣을 때는 페이지에 이미 붙어 있는 "제휴 고지" 문구를 지우지 마세요.
  */
 window.OFFCLOCK_CONFIG = {
-  updated: "2026-12-24",
+  updated: "2026-12-26",
   /* OFFCLOCK 공식 채널 (슬롯 외에 푸터·허브 페이지에서도 안내) */
   links: {
     blog: "https://offclock-lab.blogspot.com/"
@@ -46,9 +46,9 @@ window.OFFCLOCK_CONFIG = {
       cta: "크몽에서 구매하기 · 12,000원",
       url: "https://kmong.com/gig/934423",
       status: "pending",
-      pendingCta: "출시 안내 받기 (이메일)",
-      pendingUrl: "mailto:moneycho84@gmail.com?subject=%5B2027%20%EC%A7%80%EC%9B%90%EC%82%AC%EC%97%85%20%ED%82%A4%ED%8A%B8%5D%20%EA%B5%AC%EB%A7%A4%C2%B7%EC%95%88%EB%82%B4%20%EC%9A%94%EC%B2%AD",
-      pendingNote: "크몽 서비스 심사 제출 완료(#934423) — 승인이 끝나면 이 버튼이 크몽 구매 페이지로 연결됩니다. 그전에 구매·견적 문의는 메일로 주세요.",
+      pendingCta: "출시 안내·채널 보기",
+      pendingUrl: "https://litt.ly/offclock",
+      pendingNote: "크몽 서비스 심사 제출 완료(#934423) — 승인이 끝나면 이 버튼이 크몽 구매 페이지로 연결됩니다. 그전에 구매·견적 문의는 OFFCLOCK 문의·채널 모음에서 확인하세요.",
       profileUrl: "https://kmong.com/@OFFCLOCKSTUDIO"
     },
     "cost-diet-kit": {
