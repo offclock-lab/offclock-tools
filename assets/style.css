@@ -125,6 +125,13 @@ input[type=date]{color-scheme:dark}
 .cta-box a.btn{display:inline-block;margin-top:10px;background:var(--lime);color:#0A0A0E;font-weight:800;font-size:13px;border-radius:999px;padding:8px 16px}
 .cta-box a.btn:hover{filter:brightness(1.05)}
 .cta-box .soon{display:inline-block;margin-top:10px;font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+/* 결과 카드 안 컴팩트 Tier A '다음 단계' (2026-12-27) */
+.cta-box.compact{margin-top:14px;border-radius:14px;padding:12px 14px}
+.cta-box.compact .t{font-size:11px;letter-spacing:.05em}
+.cta-box.compact p{font-size:12.5px;line-height:1.5;margin-top:3px}
+.cta-box.compact a.btn{margin-top:8px;padding:7px 14px;font-size:12.5px}
+.next-free{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.5}
+.next-free a{color:var(--lime)}
 .slot-empty{display:none}
 
 /* content blocks */
